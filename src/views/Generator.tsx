@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import { motion } from "framer-motion";
 import { UploadZone } from "../components/ui/UploadZone";
 import { PromptInput } from "../components/ui/PromptInput";
@@ -7,6 +7,15 @@ import { ArrowLeft, AlertCircle, Download } from "lucide-react";
 import { generateLandscape } from "../lib/krea";
 
 type Step = "upload" | "prompt" | "generating" | "result";
+
+// Hoist static array outside component to prevent recreation on every render
+const LANDSCAPE_STYLES = [
+  "Modern Minimalist",
+  "Tuscan",
+  "Japanese Zen",
+  "English Cottage",
+  "Tropical",
+] as const;
 
 export const Generator = () => {
   const [step, setStep] = useState<Step>("upload");
@@ -19,15 +28,24 @@ export const Generator = () => {
   const [statusMessage, setStatusMessage] = useState<string>("Drafting Geometry...");
   const abortControllerRef = useRef<AbortController | null>(null);
 
-  const handleImageSelect = (file: File) => {
+  // Cleanup Object URLs to prevent memory leaks
+  useEffect(() => {
+    return () => {
+      if (originalImage) {
+        URL.revokeObjectURL(originalImage);
+      }
+    };
+  }, [originalImage]);
+
+  const handleImageSelect = useCallback((file: File) => {
     const url = URL.createObjectURL(file);
     setOriginalImage(url);
     setOriginalFile(file);
     setStep("prompt");
     setError(null);
-  };
+  }, []);
 
-  const handleGenerate = async () => {
+  const handleGenerate = useCallback(async () => {
     if (!originalFile || !prompt.trim()) return;
 
     setStep("generating");
@@ -55,9 +73,9 @@ export const Generator = () => {
     } finally {
       setIsGenerating(false);
     }
-  };
+  }, [originalFile, prompt]);
 
-  const handleReset = () => {
+  const handleReset = useCallback(() => {
     // Cancel any ongoing generation
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
@@ -69,9 +87,9 @@ export const Generator = () => {
     setPrompt("");
     setError(null);
     setIsGenerating(false);
-  };
+  }, []);
 
-  const handleDownload = () => {
+  const handleDownload = useCallback(() => {
     if (!generatedImage) return;
     
     const link = document.createElement("a");
@@ -80,7 +98,7 @@ export const Generator = () => {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-  };
+  }, [generatedImage]);
 
   return (
     <div className="min-h-screen w-full bg-[#F4F4F0] pt-24 pb-12 px-6">
@@ -225,13 +243,7 @@ export const Generator = () => {
                         aria-labelledby="landscape-style-desc"
                         className="flex flex-wrap gap-2"
                       >
-                        {[
-                          "Modern Minimalist",
-                          "Tuscan",
-                          "Japanese Zen",
-                          "English Cottage",
-                          "Tropical",
-                        ].map((style) => (
+                        {LANDSCAPE_STYLES.map((style) => (
                           <button
                             key={style}
                             onClick={() =>

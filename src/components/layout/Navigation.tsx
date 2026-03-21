@@ -1,6 +1,25 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+
+// Hoist link structure outside component to prevent recreation
+const createLinks = (handleNav: (target: string, view: "home" | "generator") => void) => [
+  {
+    name: "About",
+    href: "#about",
+    action: () => handleNav("#about", "home"),
+  },
+  {
+    name: "Services",
+    href: "#services",
+    action: () => handleNav("#services", "home"),
+  },
+  {
+    name: "Contact",
+    href: "#contact",
+    action: () => handleNav("#contact", "home"),
+  },
+];
 
 export const Navigation = ({
   onNavigate,
@@ -22,23 +41,7 @@ export const Navigation = ({
     }
   };
 
-  const links = [
-    {
-      name: "About",
-      href: "#about",
-      action: () => handleNav("#about", "home"),
-    },
-    {
-      name: "Services",
-      href: "#services",
-      action: () => handleNav("#services", "home"),
-    },
-    {
-      name: "Contact",
-      href: "#contact",
-      action: () => handleNav("#contact", "home"),
-    },
-  ];
+  const links = useMemo(() => createLinks(handleNav), []);
 
   return (
     <>

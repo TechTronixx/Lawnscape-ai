@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
+import { useMemo } from "react";
 
 export function HowItWorks() {
   const shouldReduceMotion = useReducedMotion();
@@ -11,15 +12,18 @@ export function HowItWorks() {
         viewport: { once: true },
       };
 
-  const cardAnimationProps = (delay: number) =>
-    shouldReduceMotion
-      ? {}
-      : {
-          initial: { opacity: 0, y: 40 },
-          whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true },
-          transition: { delay },
-        };
+  const cardAnimationProps = useMemo(
+    () => (delay: number) =>
+      shouldReduceMotion
+        ? {}
+        : {
+            initial: { opacity: 0, y: 40 },
+            whileInView: { opacity: 1, y: 0 },
+            viewport: { once: true },
+            transition: { delay },
+          },
+    [shouldReduceMotion]
+  );
 
   return (
     <section className="relative w-full max-w-[1800px] mx-auto px-6 py-24 sm:py-32">

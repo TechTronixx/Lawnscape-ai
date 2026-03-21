@@ -1,12 +1,73 @@
-import { useState } from "react";
+import { useState, lazy, Suspense } from "react";
 import { Shell } from "./components/layout/Shell";
 import { Navigation } from "./components/layout/Navigation";
-import { Generator } from "./views/Generator";
-import { ComparisonSlider } from "./components/ui/ComparisonSlider";
 import { motion, AnimatePresence } from "framer-motion";
 import { SmoothScroll } from "./components/ui/SmoothScroll";
 import { TextReveal } from "./components/ui/TextReveal";
-import { HowItWorks } from "./components/sections/HowItWorks";
+
+// Lazy load heavy components (bundle-dynamic-imports)
+const Generator = lazy(() =>
+  import("./views/Generator").then((m) => ({ default: m.Generator }))
+);
+const ComparisonSlider = lazy(() =>
+  import("./components/ui/ComparisonSlider").then((m) => ({
+    default: m.ComparisonSlider,
+  }))
+);
+const HowItWorks = lazy(() =>
+  import("./components/sections/HowItWorks").then((m) => ({
+    default: m.HowItWorks,
+  }))
+);
+
+// Hoisted static data (rendering-hoist-jsx)
+const SELECTED_WORKS = [
+  {
+    title: "Villa Ascenti",
+    loc: "Tuscany, Italy",
+    img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=800&auto=format&fit=crop",
+  },
+  {
+    title: "Kyoto Retreat",
+    loc: "Kyoto, Japan",
+    img: "https://images.squarespace-cdn.com/content/v1/674bbab9cd4a1b3a64fa3678/1733095656226-EEBSK0XK6Z07XNMMQ86B/unsplash-image-jUxMsNZZCJ8.jpg",
+  },
+  {
+    title: "Palm Springs Modern",
+    loc: "California, USA",
+    img: "https://images.ctfassets.net/wlzmdirin2hy/3ty7PtLfNs6wjMaUYUuepw/1d95221979a9500a99fca61209ca3398/LX_LA89_HOM_Brunetz_La_Estrella_Front_1.jpg?w=3840&q=100",
+  },
+] as const;
+
+const VALUE_PROPS = [
+  {
+    title: "Clarity for Clients",
+    description: "Replace 2D confusion with immersive reality.",
+  },
+  {
+    title: "Streamlined Approvals",
+    description: "Reduce revision cycles by getting alignment instantly.",
+  },
+  {
+    title: "Winning Confidence",
+    description:
+      "Present with the authority of a dedicated visualization team.",
+  },
+] as const;
+
+const SERVICES = [
+  "Residential Planning",
+  "Commercial Landscapes",
+  "Urban integration",
+  "Botanical Curation",
+] as const;
+
+// Loading fallback component
+const LoadingSpinner = () => (
+  <div className="flex items-center justify-center h-64">
+    <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+  </div>
+);
 
 function App() {
   const [view, setView] = useState<"home" | "generator">("home");
@@ -95,23 +156,7 @@ function App() {
                     </div>
 
                     <div className="grid md:grid-cols-3 gap-8">
-                      {[
-                        {
-                          title: "Villa Ascenti",
-                          loc: "Tuscany, Italy",
-                          img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=800&auto=format&fit=crop",
-                        },
-                        {
-                          title: "Kyoto Retreat",
-                          loc: "Kyoto, Japan",
-                          img: "https://images.squarespace-cdn.com/content/v1/674bbab9cd4a1b3a64fa3678/1733095656226-EEBSK0XK6Z07XNMMQ86B/unsplash-image-jUxMsNZZCJ8.jpg",
-                        },
-                        {
-                          title: "Palm Springs Modern",
-                          loc: "California, USA",
-                          img: "https://images.ctfassets.net/wlzmdirin2hy/3ty7PtLfNs6wjMaUYUuepw/1d95221979a9500a99fca61209ca3398/LX_LA89_HOM_Brunetz_La_Estrella_Front_1.jpg?w=3840&q=100",
-                        },
-                      ].map((item, i) => (
+                      {SELECTED_WORKS.map((item, i) => (
                         <button
                           key={i}
                           type="button"
@@ -147,23 +192,14 @@ function App() {
                       Elevate Your Proposals with Clear Visualization.
                     </h2>
                     <div className="grid md:grid-cols-3 gap-12 text-center">
-                      {[
-                        "Clarity for Clients",
-                        "Streamlined Approvals",
-                        "Winning Confidence",
-                      ].map((benefit, i) => (
+                      {VALUE_PROPS.map((benefit, i) => (
                         <div key={i} className="space-y-4">
                           <div className="w-full h-px bg-primary/20 mb-8" />
                           <h3 className="text-2xl font-body text-zinc-800">
-                            {benefit}
+                            {benefit.title}
                           </h3>
                           <p className="text-muted font-light">
-                            {i === 0 &&
-                              "Replace 2D confusion with immersive reality."}
-                            {i === 1 &&
-                              "Reduce revision cycles by getting alignment instantly."}
-                            {i === 2 &&
-                              "Present with the authority of a dedicated visualization team."}
+                            {benefit.description}
                           </p>
                         </div>
                       ))}
@@ -178,16 +214,20 @@ function App() {
                       "Drag the Slider to See the Transformation"
                     </h2>
                     <div className="aspect-video">
-                      <ComparisonSlider
-                        beforeImage="https://www.bhg.com/thmb/XnofJpnpGWEE8gVua1Dt_h75xv4=/750x0/filters:no_upscale():max_bytes(150000):strip_icc()/BHG-English-Garden-Design-101648946-a0b7597b18154b9b9b8e3c8a7873d50d.jpg"
-                        afterImage="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=1200&auto=format&fit=crop"
-                      />
+                      <Suspense fallback={<LoadingSpinner />}>
+                        <ComparisonSlider
+                          beforeImage="https://www.bhg.com/thmb/XnofJpnpGWEE8gVua1Dt_h75xv4=/750x0/filters:no_upscale():max_bytes(150000):strip_icc()/BHG-English-Garden-Design-101648946-a0b7597b18154b9b9b8e3c8a7873d50d.jpg"
+                          afterImage="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=1200&auto=format&fit=crop"
+                        />
+                      </Suspense>
                     </div>
                   </div>
                 </div>
 
                 {/* How it Works */}
-                <HowItWorks />
+                <Suspense fallback={<LoadingSpinner />}>
+                  <HowItWorks />
+                </Suspense>
 
                 {/* Comparison Stats */}
                 <div className="w-full bg-primary text-[#F4F4F0] px-6 py-32">
@@ -263,12 +303,7 @@ function App() {
                           Comprehensive Design Intelligence.
                         </h2>
                         <ul className="space-y-6">
-                          {[
-                            "Residential Planning",
-                            "Commercial Landscapes",
-                            "Urban integration",
-                            "Botanical Curation",
-                          ].map((service) => (
+                          {SERVICES.map((service) => (
                             <li
                               key={service}
                               className="flex items-center gap-4 text-xl font-display text-zinc-700"
@@ -336,7 +371,9 @@ function App() {
                 exit={{ opacity: 0 }}
                 className="flex-1 w-full"
               >
-                <Generator />
+                <Suspense fallback={<LoadingSpinner />}>
+                  <Generator />
+                </Suspense>
               </motion.div>
             )}
           </AnimatePresence>
