@@ -52,9 +52,10 @@ export const Generator = () => {
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
               onClick={handleReset}
-              className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest hover:text-primary/60 transition-colors w-fit"
+              aria-label="Return to upload"
+              className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest hover:text-primary/60 transition-colors w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded"
             >
-              <ArrowLeft className="w-3 h-3" />
+              <ArrowLeft className="w-3 h-3" aria-hidden="true" />
               Return to Upload
             </motion.button>
           )}
@@ -73,10 +74,12 @@ export const Generator = () => {
                 {(step === "prompt" || step === "generating") && (
                   <img
                     src={originalImage!}
-                    alt="Original Context"
-                    className={`w-full h-full object-cover transition-all duration-[3s] ${
+                    alt="Original landscape photo"
+                    width={1200}
+                    height={800}
+                    className={`w-full h-full object-cover transition-all duration-[3s] motion-reduce:transition-none ${
                       step === "generating"
-                        ? "filter grayscale blur-sm scale-110"
+                        ? "filter grayscale blur-sm scale-110 motion-reduce:scale-100 motion-reduce:blur-none"
                         : ""
                     }`}
                   />
@@ -92,11 +95,11 @@ export const Generator = () => {
                       </span>
                     </div>
                     <div className="text-center space-y-2">
-                      <h3 className="text-2xl font-display text-primary animate-pulse">
+                      <h3 className="text-2xl font-display text-primary animate-pulse motion-reduce:animate-none">
                         Drafting Geometry...
                       </h3>
                       <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                        Analyzing terrain & elements...
+                        Analyzing terrain &amp; elements...
                       </p>
                     </div>
                   </div>
@@ -112,7 +115,7 @@ export const Generator = () => {
                     <div className="absolute bottom-6 right-6 flex gap-4 z-20">
                       <button
                         onClick={() => alert("Curated to Gallery")}
-                        className="bg-white/90 backdrop-blur text-primary px-6 py-3 rounded-full font-display italic shadow-lg hover:bg-white transition-colors"
+                        className="bg-white/90 backdrop-blur text-primary px-6 py-3 rounded-full font-display italic shadow-lg hover:bg-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                       >
                         Curate to Gallery
                       </button>
@@ -156,13 +159,24 @@ export const Generator = () => {
                 <>
                   <div className="space-y-4">
                     <div>
-                      <label className="text-sm font-display font-medium text-primary">
+                      <label
+                        htmlFor="landscape-style"
+                        className="text-sm font-display font-medium text-primary"
+                      >
                         Landscape Style
                       </label>
-                      <p className="text-xs text-muted-foreground mb-3">
+                      <p
+                        id="landscape-style-desc"
+                        className="text-xs text-muted-foreground mb-3"
+                      >
                         Select landscape style for your space
                       </p>
-                      <div className="flex flex-wrap gap-2">
+                      <div
+                        id="landscape-style"
+                        role="group"
+                        aria-labelledby="landscape-style-desc"
+                        className="flex flex-wrap gap-2"
+                      >
                         {[
                           "Modern Minimalist",
                           "Tuscan",
@@ -179,7 +193,7 @@ export const Generator = () => {
                                   : `${style} style`
                               )
                             }
-                            className="px-4 py-2 rounded-full border border-primary/20 text-xs font-mono uppercase hover:bg-primary hover:text-white transition-all focus:bg-primary focus:text-white"
+                            className="px-4 py-2 rounded-full border border-primary/20 text-xs font-mono uppercase hover:bg-primary hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus:bg-primary focus:text-white"
                           >
                             {style}
                           </button>
@@ -198,8 +212,11 @@ export const Generator = () => {
 
               {/* Error Message */}
               {error && (
-                <div className="mt-6 p-4 bg-red-50 text-red-600 rounded-xl text-xs font-mono border border-red-100 flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4" />
+                <div
+                  role="alert"
+                  className="mt-6 p-4 bg-red-50 text-red-600 rounded-xl text-xs font-mono border border-red-100 flex items-center gap-2"
+                >
+                  <AlertCircle className="w-4 h-4" aria-hidden="true" />
                   {error}
                 </div>
               )}

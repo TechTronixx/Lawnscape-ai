@@ -46,18 +46,22 @@ export const Navigation = ({
         <nav className="w-auto min-w-[320px] bg-white/60 backdrop-blur-xl border border-primary/10 rounded-full shadow-lg pointer-events-auto transition-all duration-300 px-2 py-2">
           <div className="flex items-center gap-1">
             {/* Logo */}
-            <motion.div
+            <motion.button
+              type="button"
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
-              className="flex items-center gap-2 cursor-pointer pr-4 pl-4 border-r border-primary/10"
+              className="flex items-center gap-2 cursor-pointer pr-4 pl-4 border-r border-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-full"
               onClick={() => handleNav("#", "home")}
+              aria-label="Go to home page"
             >
               <img
                 src="/LawnScape-Logo-Transparent.png"
                 alt="LawnScape"
+                width={40}
+                height={40}
                 className="h-10 w-auto object-contain"
               />
-            </motion.div>
+            </motion.button>
 
             {/* Desktop Links */}
             <motion.div
@@ -69,7 +73,7 @@ export const Navigation = ({
                 <button
                   key={link.name}
                   onClick={link.action}
-                  className="px-5 py-2 text-sm font-medium font-body text-zinc-600 hover:text-primary hover:bg-primary/5 rounded-full transition-all"
+                  className="px-5 py-2 text-sm font-medium font-body text-zinc-600 hover:text-primary hover:bg-primary/5 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
                   {link.name}
                 </button>
@@ -83,7 +87,7 @@ export const Navigation = ({
             >
               <button
                 onClick={() => handleNav("#", "generator")}
-                className="px-5 py-2 text-sm font-medium font-body bg-primary text-[#F4F4F0] rounded-full hover:bg-primary/90 transition-all shadow-md"
+                className="px-5 py-2 text-sm font-medium font-body bg-primary text-[#F4F4F0] rounded-full hover:bg-primary/90 transition-colors shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 Get Started
               </button>
@@ -92,12 +96,14 @@ export const Navigation = ({
             {/* Mobile Toggle */}
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="md:hidden text-primary p-3 ml-auto rounded-full hover:bg-primary/5"
+              aria-label={isOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isOpen}
+              className="md:hidden text-primary p-3 ml-auto rounded-full hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               {isOpen ? (
-                <X className="w-5 h-5" />
+                <X className="w-5 h-5" aria-hidden="true" />
               ) : (
-                <Menu className="w-5 h-5" />
+                <Menu className="w-5 h-5" aria-hidden="true" />
               )}
             </button>
           </div>
@@ -111,26 +117,26 @@ export const Navigation = ({
             initial={{ opacity: 0, y: -20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.95 }}
-            className="fixed top-24 left-1/2 -translate-x-1/2 w-[90%] max-w-[320px] z-40 bg-white/90 backdrop-blur-xl border border-primary/10 rounded-2xl p-4 shadow-2xl md:hidden overflow-hidden"
+            className="fixed top-24 left-1/2 -translate-x-1/2 w-[90%] max-w-[320px] z-40 bg-white/90 backdrop-blur-xl border border-primary/10 rounded-2xl p-4 shadow-2xl md:hidden overflow-hidden overscroll-contain"
           >
-            <div className="flex flex-col gap-2">
+            <nav className="flex flex-col gap-2" aria-label="Mobile navigation">
               {links.map((link) => (
                 <button
                   key={link.name}
                   onClick={link.action}
-                  className="w-full text-center py-3 text-lg font-display text-zinc-600 hover:text-primary hover:bg-primary/5 rounded-lg transition-colors"
+                  className="w-full text-center py-3 text-lg font-display text-zinc-600 hover:text-primary hover:bg-primary/5 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
                   {link.name}
                 </button>
               ))}
-              <div className="h-px bg-primary/10 my-2" />
+              <div className="h-px bg-primary/10 my-2" aria-hidden="true" />
               <button
                 onClick={() => handleNav("#", "generator")}
-                className="w-full text-center py-3 text-lg font-display bg-primary text-[#F4F4F0] rounded-lg hover:bg-primary/90 transition-colors"
+                className="w-full text-center py-3 text-lg font-display bg-primary text-[#F4F4F0] rounded-lg hover:bg-primary/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 Get Started
               </button>
-            </div>
+            </nav>
           </motion.div>
         )}
       </AnimatePresence>

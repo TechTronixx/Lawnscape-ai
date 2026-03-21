@@ -31,7 +31,7 @@ function App() {
                       loop
                       muted
                       playsInline
-                      className="w-full h-full object-cover opacity-100"
+                      className="w-full h-full object-cover opacity-100 motion-reduce:hidden"
                     >
                       <source src="/Land_View-Hero.mp4" type="video/mp4" />
                     </video>
@@ -61,7 +61,7 @@ function App() {
                       <div className="flex flex-col md:flex-row gap-8 items-start md:items-center relative z-30">
                         <button
                           onClick={() => setView("generator")}
-                          className="group relative inline-flex items-center gap-4 px-8 py-4 md:px-10 md:py-5 bg-zinc-900 text-[#F4F4F0] overflow-hidden transition-all hover:bg-primary rounded-full shadow-2xl"
+                          className="group relative inline-flex items-center gap-4 px-8 py-4 md:px-10 md:py-5 bg-zinc-900 text-[#F4F4F0] overflow-hidden transition-colors hover:bg-primary rounded-full shadow-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                         >
                           <span className="relative z-10 text-lg font-medium tracking-wide">
                             Start Creating
@@ -86,12 +86,12 @@ function App() {
                       <h2 className="text-4xl font-display font-medium text-primary text-pretty tracking-tight">
                         Selected Works
                       </h2>
-                      <a
-                        href="#"
-                        className="hidden md:block text-sm font-mono uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors"
+                      <button
+                        type="button"
+                        className="hidden md:block text-sm font-mono uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded"
                       >
                         View All Archive
-                      </a>
+                      </button>
                     </div>
 
                     <div className="grid md:grid-cols-3 gap-8">
@@ -112,12 +112,19 @@ function App() {
                           img: "https://images.ctfassets.net/wlzmdirin2hy/3ty7PtLfNs6wjMaUYUuepw/1d95221979a9500a99fca61209ca3398/LX_LA89_HOM_Brunetz_La_Estrella_Front_1.jpg?w=3840&q=100",
                         },
                       ].map((item, i) => (
-                        <div key={i} className="group cursor-pointer">
+                        <button
+                          key={i}
+                          type="button"
+                          className="group cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-md"
+                        >
                           <div className="aspect-4/5 overflow-hidden rounded-md mb-4 bg-gray-100 relative">
                             <img
                               src={item.img}
                               alt={item.title}
-                              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter grayscale group-hover:grayscale-0"
+                              width={400}
+                              height={500}
+                              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter grayscale group-hover:grayscale-0 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                              loading="lazy"
                             />
                             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors" />
                           </div>
@@ -127,7 +134,7 @@ function App() {
                           <p className="text-xs font-mono uppercase text-muted-foreground mt-1">
                             {item.loc}
                           </p>
-                        </div>
+                        </button>
                       ))}
                     </div>
                   </div>
@@ -272,11 +279,14 @@ function App() {
                           ))}
                         </ul>
                       </div>
-                      <div className="aspect-square bg-zinc-100 rounded-2xl overflow-hidden relative group cursor-pointer">
+                      <div className="aspect-square bg-zinc-100 rounded-2xl overflow-hidden relative group">
                         <img
                           src="https://snipboard.io/wXfPAV.jpg"
                           alt="Services"
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter grayscale group-hover:grayscale-0"
+                          width={600}
+                          height={600}
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter grayscale group-hover:grayscale-0 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                          loading="lazy"
                         />
                         <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors" />
                       </div>
@@ -311,7 +321,7 @@ function App() {
                   </h2>
                   <button
                     onClick={() => setView("generator")}
-                    className="inline-flex items-center gap-3 px-10 py-5 bg-primary text-white font-display italic text-xl rounded-full hover:bg-[#3A4A38] transition-colors shadow-lg"
+                    className="inline-flex items-center gap-3 px-10 py-5 bg-primary text-white font-display italic text-xl rounded-full hover:bg-[#3A4A38] transition-colors shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                   >
                     Start Drafting
                   </button>

@@ -32,6 +32,17 @@ export const ComparisonSlider = ({
   const handleMouseDown = () => setIsDragging(true);
   const handleMouseUp = () => setIsDragging(false);
 
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    const step = event.shiftKey ? 10 : 2;
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      setSliderPosition((prev) => Math.max(0, prev - step));
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      setSliderPosition((prev) => Math.min(100, prev + step));
+    }
+  };
+
   useEffect(() => {
     document.addEventListener("mouseup", handleMouseUp);
     document.addEventListener("touchend", handleMouseUp);
@@ -44,7 +55,15 @@ export const ComparisonSlider = ({
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-full rounded-2xl overflow-hidden cursor-crosshair border border-black/5 shadow-2xl select-none bg-black/5"
+      role="slider"
+      aria-label="Image comparison slider. Use arrow keys to adjust."
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(sliderPosition)}
+      aria-valuetext={`Showing ${Math.round(sliderPosition)}% original, ${Math.round(100 - sliderPosition)}% proposed`}
+      tabIndex={0}
+      onKeyDown={handleKeyDown}
+      className="relative w-full h-full rounded-2xl overflow-hidden cursor-crosshair border border-black/5 shadow-2xl select-none bg-black/5 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
       onMouseMove={handleMove}
       onTouchMove={handleMove}
     >
@@ -83,8 +102,11 @@ export const ComparisonSlider = ({
           className="absolute top-0 bottom-0 w-px bg-white/80 shadow-[0_0_20px_rgba(0,0,0,0.2)]"
           style={{ left: `${sliderPosition}%` }}
         >
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center cursor-ew-resize hover:scale-110 transition-transform">
-            <MoveHorizontal className="w-4 h-4 text-black/80" />
+          <div
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center cursor-ew-resize hover:scale-110 transition-transform motion-reduce:hover:scale-100"
+            aria-hidden="true"
+          >
+            <MoveHorizontal className="w-4 h-4 text-black/80" aria-hidden="true" />
           </div>
         </div>
       </div>
