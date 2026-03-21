@@ -1,44 +1,85 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { UploadZone } from "../components/ui/UploadZone";
 import { PromptInput } from "../components/ui/PromptInput";
 import { ComparisonSlider } from "../components/ui/ComparisonSlider";
-import { ArrowLeft, AlertCircle } from "lucide-react";
-
-// Mock Result
-const MOCK_RESULT_URL =
-  "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=2000&auto=format&fit=crop";
+import { ArrowLeft, AlertCircle, Download } from "lucide-react";
+import { generateLandscape } from "../lib/krea";
 
 type Step = "upload" | "prompt" | "generating" | "result";
 
 export const Generator = () => {
   const [step, setStep] = useState<Step>("upload");
   const [originalImage, setOriginalImage] = useState<string | null>(null);
+  const [originalFile, setOriginalFile] = useState<File | null>(null);
+  const [generatedImage, setGeneratedImage] = useState<string | null>(null);
   const [prompt, setPrompt] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [statusMessage, setStatusMessage] = useState<string>("Drafting Geometry...");
+  const abortControllerRef = useRef<AbortController | null>(null);
 
   const handleImageSelect = (file: File) => {
     const url = URL.createObjectURL(file);
     setOriginalImage(url);
+    setOriginalFile(file);
     setStep("prompt");
     setError(null);
   };
 
   const handleGenerate = async () => {
+    if (!originalFile || !prompt.trim()) return;
+
     setStep("generating");
     setError(null);
+    setIsGenerating(true);
+    setStatusMessage("Starting generation...");
 
-    // MOCK GENERATION LOGIC
-    setTimeout(() => {
-      setStep("result");
-    }, 4500); // 4.5s for the sketch animation
+    try {
+      const result = await generateLandscape({
+        sourceImage: originalFile,
+        prompt: prompt.trim(),
+        onStatusUpdate: (status) => setStatusMessage(status),
+      });
+
+      if (result.success) {
+        setGeneratedImage(result.imageUrl);
+        setStep("result");
+      } else {
+        setError(result.error);
+        setStep("prompt");
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Generation failed. Please try again.");
+      setStep("prompt");
+    } finally {
+      setIsGenerating(false);
+    }
   };
 
   const handleReset = () => {
+    // Cancel any ongoing generation
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+    }
     setStep("upload");
     setOriginalImage(null);
+    setOriginalFile(null);
+    setGeneratedImage(null);
     setPrompt("");
     setError(null);
+    setIsGenerating(false);
+  };
+
+  const handleDownload = () => {
+    if (!generatedImage) return;
+    
+    const link = document.createElement("a");
+    link.href = generatedImage;
+    link.download = `lawnscape-ai-${Date.now()}.png`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   return (
@@ -96,23 +137,30 @@ export const Generator = () => {
                     </div>
                     <div className="text-center space-y-2">
                       <h3 className="text-2xl font-display text-primary animate-pulse motion-reduce:animate-none">
-                        Drafting Geometry...
+                        {statusMessage}
                       </h3>
                       <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                        Analyzing terrain &amp; elements...
+                        Powered by Krea.ai
                       </p>
                     </div>
                   </div>
                 )}
 
                 {/* Result View */}
-                {step === "result" && (
+                {step === "result" && generatedImage && (
                   <div className="absolute inset-0 animate-fade-in">
                     <ComparisonSlider
                       beforeImage={originalImage!}
-                      afterImage={MOCK_RESULT_URL}
+                      afterImage={generatedImage}
                     />
                     <div className="absolute bottom-6 right-6 flex gap-4 z-20">
+                      <button
+                        onClick={handleDownload}
+                        className="bg-white/90 backdrop-blur text-primary px-6 py-3 rounded-full font-display italic shadow-lg hover:bg-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 flex items-center gap-2"
+                      >
+                        <Download className="w-4 h-4" aria-hidden="true" />
+                        Download
+                      </button>
                       <button
                         onClick={() => alert("Curated to Gallery")}
                         className="bg-white/90 backdrop-blur text-primary px-6 py-3 rounded-full font-display italic shadow-lg hover:bg-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
@@ -204,7 +252,7 @@ export const Generator = () => {
                       value={prompt}
                       onChange={setPrompt}
                       onGenerate={handleGenerate}
-                      isGenerating={false}
+                      isGenerating={isGenerating}
                     />
                   </div>
                 </>

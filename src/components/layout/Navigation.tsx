@@ -13,8 +13,8 @@ export const Navigation = ({
   const handleNav = (target: string, view: "home" | "generator") => {
     onNavigate(view);
     setIsOpen(false);
-    // If it's an anchor link, allow smooth scroll after view switch
-    if (target.startsWith("#")) {
+    // If it's an anchor link with an ID, allow smooth scroll after view switch
+    if (target.startsWith("#") && target.length > 1) {
       setTimeout(() => {
         const element = document.querySelector(target);
         element?.scrollIntoView({ behavior: "smooth" });
