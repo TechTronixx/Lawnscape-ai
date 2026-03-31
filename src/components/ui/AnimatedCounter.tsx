@@ -1,5 +1,5 @@
 // src/components/ui/AnimatedCounter.tsx
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { useInView } from "../../hooks/useInView";
@@ -22,18 +22,15 @@ export function AnimatedCounter({
   className,
   infoTooltip,
 }: AnimatedCounterProps) {
-  const [displayValue, setDisplayValue] = useState(0);
-  const [ref, isInView] = useInView<HTMLSpanElement>({ threshold: 0.3, once: true });
   const prefersReducedMotion = useReducedMotion();
+  const [displayValue, setDisplayValue] = useState(() => prefersReducedMotion ? value : 0);
+  const [ref, isInView] = useInView<HTMLSpanElement>({ threshold: 0.3, once: true });
+  const hasAnimated = useRef(false);
 
   useEffect(() => {
-    if (!isInView) return;
-
-    if (prefersReducedMotion) {
-      setDisplayValue(value);
-      return;
-    }
-
+    if (!isInView || hasAnimated.current || prefersReducedMotion) return;
+    
+    hasAnimated.current = true;
     const startTime = performance.now();
     
     const animate = (currentTime: number) => {
@@ -53,11 +50,14 @@ export function AnimatedCounter({
     requestAnimationFrame(animate);
   }, [isInView, value, duration, prefersReducedMotion]);
 
+  // Handle reduced motion - show final value immediately
+  const finalDisplayValue = prefersReducedMotion ? value : displayValue;
+
   return (
     <span ref={ref} className={cn("inline-flex items-center gap-1", className)}>
       <span>
         {prefix}
-        {displayValue}
+        {finalDisplayValue}
         {suffix}
       </span>
       {infoTooltip && (

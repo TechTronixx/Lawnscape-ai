@@ -1,9 +1,14 @@
 import { useState, lazy, Suspense } from "react";
 import { Shell } from "./components/layout/Shell";
 import { Navigation } from "./components/layout/Navigation";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import { SmoothScroll } from "./components/ui/SmoothScroll";
 import { TextReveal } from "./components/ui/TextReveal";
+import { ScrollInvitation } from "./components/ui/ScrollInvitation";
+import { ProgressDots } from "./components/ui/ProgressDots";
+import { MagneticButton } from "./components/ui/MagneticButton";
+import { TypewriterText } from "./components/ui/TypewriterText";
+import { AnimatedCounter } from "./components/ui/AnimatedCounter";
 
 // Lazy load heavy components (bundle-dynamic-imports)
 const Generator = lazy(() =>
@@ -19,6 +24,16 @@ const HowItWorks = lazy(() =>
     default: m.HowItWorks,
   }))
 );
+const LandscapeStyleCards = lazy(() =>
+  import("./components/interactive/LandscapeStyleCards").then((m) => ({
+    default: m.LandscapeStyleCards,
+  }))
+);
+const WidgetsDemo = lazy(() =>
+  import("./views/WidgetsDemo").then((m) => ({
+    default: m.WidgetsDemo,
+  }))
+);
 
 // Hoisted static data (rendering-hoist-jsx)
 const SELECTED_WORKS = [
@@ -26,16 +41,19 @@ const SELECTED_WORKS = [
     title: "Villa Ascenti",
     loc: "Tuscany, Italy",
     img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=800&auto=format&fit=crop",
+    insight: "Tuscan villa with olive grove integration",
   },
   {
     title: "Kyoto Retreat",
     loc: "Kyoto, Japan",
     img: "https://images.squarespace-cdn.com/content/v1/674bbab9cd4a1b3a64fa3678/1733095656226-EEBSK0XK6Z07XNMMQ86B/unsplash-image-jUxMsNZZCJ8.jpg",
+    insight: "Zen garden with traditional stone elements",
   },
   {
     title: "Palm Springs Modern",
     loc: "California, USA",
     img: "https://images.ctfassets.net/wlzmdirin2hy/3ty7PtLfNs6wjMaUYUuepw/1d95221979a9500a99fca61209ca3398/LX_LA89_HOM_Brunetz_La_Estrella_Front_1.jpg?w=3840&q=100",
+    insight: "Desert modern with native plantings",
   },
 ] as const;
 
@@ -62,6 +80,25 @@ const SERVICES = [
   "Botanical Curation",
 ] as const;
 
+const PROGRESS_SECTIONS = [
+  { id: "hero", label: "Home" },
+  { id: "works", label: "Selected Works" },
+  { id: "value-props", label: "Why Choose Us" },
+  { id: "comparison", label: "Compare" },
+  { id: "styles", label: "Styles" },
+  { id: "stats", label: "Stats" },
+  { id: "testimonials", label: "Testimonials" },
+  { id: "about", label: "About" },
+  { id: "services", label: "Services" },
+  { id: "contact", label: "Contact" },
+] as const;
+
+const STATS = [
+  { value: 40, suffix: "%", label: "Higher Close Rate", tooltip: "Based on user surveys" },
+  { value: 30, suffix: "s", label: "Generation Time", tooltip: "Average processing time" },
+  { value: 500, suffix: "+", label: "Projects Created", tooltip: "Since launch" },
+] as const;
+
 // Loading fallback component
 const LoadingSpinner = () => (
   <div className="flex items-center justify-center h-64">
@@ -70,7 +107,22 @@ const LoadingSpinner = () => (
 );
 
 function App() {
-  const [view, setView] = useState<"home" | "generator">("home");
+  const [view, setView] = useState<"home" | "generator" | "demo">(() => {
+    const hash = typeof window !== "undefined" ? window.location.hash : "";
+    if (
+      hash === "#demo" ||
+      hash === "#style-cards" ||
+      hash === "#comparison-slider" ||
+      hash === "#style-quiz"
+    ) {
+      return "demo";
+    }
+    return "home";
+  });
+
+  // Parallax effect for hero headline
+  const { scrollY } = useScroll();
+  const heroParallaxY = useTransform(scrollY, [0, 500], [0, 150]);
 
   return (
     <SmoothScroll>
@@ -82,8 +134,9 @@ function App() {
           <AnimatePresence mode="wait">
             {view === "home" && (
               <div className="relative flex flex-col w-full">
+                <ProgressDots sections={[...PROGRESS_SECTIONS]} />
                 {/* Hero */}
-                <div className="relative min-h-screen flex flex-col justify-center px-6 overflow-hidden">
+                <div id="hero" className="relative min-h-screen flex flex-col justify-center px-6 overflow-hidden">
                   <div className="absolute inset-0 z-0 pointer-events-none">
                     <div className="absolute inset-0 bg-linear-to-b from-[#F4F4F0]/10 via-[#F4F4F0]/40 to-[#F4F4F0] z-10" />
 
@@ -107,30 +160,29 @@ function App() {
                     >
                       <div className="w-16 h-px bg-zinc-900 mb-8 md:mb-12"></div>
 
-                      <h1
+                      <motion.h1
+                        style={{ y: heroParallaxY }}
                         className="font-display font-medium leading-[0.9] tracking-tight mb-8 md:mb-12 text-zinc-900 max-w-5xl text-pretty"
-                        style={{ fontSize: "clamp(3rem, 7vw, 7rem)" }}
                       >
-                        <TextReveal>The New Standard for</TextReveal>
-                        <span className="block text-primary opacity-90">
-                          <TextReveal delay={0.1}>
-                            Landscape Visualization.
-                          </TextReveal>
+                        <span style={{ fontSize: "clamp(3rem, 7vw, 7rem)" }}>
+                          <TextReveal>The New Standard for</TextReveal>
+                          <span className="block text-primary opacity-90">
+                            <TextReveal delay={0.1}>
+                              Landscape Visualization.
+                            </TextReveal>
+                          </span>
                         </span>
-                      </h1>
+                      </motion.h1>
 
                       <div className="flex flex-col md:flex-row gap-8 items-start md:items-center relative z-30">
-                        <button
+                        <MagneticButton
                           onClick={() => setView("generator")}
-                          className="group relative inline-flex items-center gap-4 px-8 py-4 md:px-10 md:py-5 bg-zinc-900 text-[#F4F4F0] overflow-hidden transition-colors hover:bg-primary rounded-full shadow-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                          variant="primary"
+                          microcopy="No signup required"
                         >
-                          <span className="relative z-10 text-lg font-medium tracking-wide">
-                            Start Creating
-                          </span>
-                          <span className="relative z-10 group-hover:translate-x-1 transition-transform">
-                            →
-                          </span>
-                        </button>
+                          <span className="text-lg font-medium tracking-wide">Start Creating</span>
+                          <span>→</span>
+                        </MagneticButton>
                         <p className="text-zinc-600 font-body text-sm max-w-xs leading-relaxed border-l border-zinc-300 pl-4">
                           The intelligent visualization tool for the modern
                           architectural studio.
@@ -138,10 +190,12 @@ function App() {
                       </div>
                     </motion.div>
                   </div>
+
+                  <ScrollInvitation />
                 </div>
 
                 {/* Selected Works */}
-                <div className="w-full bg-linear-to-b from-[#F4F4F0] to-white px-6 py-24 border-b border-primary/10">
+                <div id="works" className="w-full bg-linear-to-b from-[#F4F4F0] to-white px-6 py-24 border-b border-primary/10">
                   <div className="max-w-[1800px] mx-auto">
                     <div className="flex justify-between items-end mb-12">
                       <h2 className="text-4xl font-display font-medium text-primary text-pretty tracking-tight">
@@ -155,38 +209,60 @@ function App() {
                       </button>
                     </div>
 
-                    <div className="grid md:grid-cols-3 gap-8">
+                    <motion.div 
+                      className="grid md:grid-cols-3 gap-8"
+                      initial="hidden"
+                      whileInView="visible"
+                      viewport={{ once: true, margin: "-100px" }}
+                      variants={{
+                        hidden: {},
+                        visible: { transition: { staggerChildren: 0.1 } }
+                      }}
+                    >
                       {SELECTED_WORKS.map((item, i) => (
-                        <button
+                        <motion.button
                           key={i}
                           type="button"
-                          className="group cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-md"
+                          variants={{
+                            hidden: { opacity: 0, y: 30 },
+                            visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
+                          }}
+                          className="group cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-md transition-transform duration-300 hover:-translate-y-2"
+                          style={{
+                            transitionProperty: "transform, box-shadow",
+                          }}
                         >
-                          <div className="aspect-4/5 overflow-hidden rounded-md mb-4 bg-gray-100 relative">
+                          <div className="aspect-4/5 overflow-hidden rounded-md mb-4 bg-gray-100 relative shadow-lg group-hover:shadow-2xl transition-shadow duration-300">
                             <img
                               src={item.img}
                               alt={item.title}
                               width={400}
                               height={500}
-                              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter grayscale group-hover:grayscale-0 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                              className="w-full h-full object-cover transition-all duration-700 group-hover:scale-105 filter grayscale group-hover:grayscale-0 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                               loading="lazy"
                             />
                             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors" />
                           </div>
+                          
+                          {/* Insight reveal */}
+                          <p className="text-sm text-primary font-medium opacity-0 group-hover:opacity-100 -translate-y-1 group-hover:translate-y-0 transition-all duration-200 mb-2">
+                            {item.insight} →
+                          </p>
+                          
                           <h3 className="text-xl font-display text-primary">
                             {item.title}
                           </h3>
                           <p className="text-xs font-mono uppercase text-muted-foreground mt-1">
                             {item.loc}
                           </p>
-                        </button>
+                        </motion.button>
                       ))}
-                    </div>
+                    </motion.div>
                   </div>
                 </div>
 
                 {/* Value Props */}
-                <div className="w-full bg-[#EAEAE5] px-6 py-32">
+                <div id="value-props" className="w-full bg-[#EAEAE5] px-6 py-32">
                   <div className="max-w-[1800px] mx-auto">
                     <h2 className="text-4xl md:text-5xl font-display font-medium text-center mb-24 text-primary text-pretty tracking-tight">
                       Elevate Your Proposals with Clear Visualization.
@@ -208,7 +284,7 @@ function App() {
                 </div>
 
                 {/* Comparison Demo */}
-                <div className="w-full bg-white px-6 py-32">
+                <div id="comparison" className="w-full bg-white px-6 py-32">
                   <div className="max-w-[1200px] mx-auto text-center space-y-12">
                     <h2 className="text-3xl font-display italic text-primary text-pretty">
                       "Drag the Slider to See the Transformation"
@@ -229,16 +305,45 @@ function App() {
                   <HowItWorks />
                 </Suspense>
 
+                {/* Landscape Style Cards - Interactive Widget */}
+                <div id="styles">
+                  <Suspense fallback={<LoadingSpinner />}>
+                    <LandscapeStyleCards
+                    onStyleSelect={(style) => {
+                      console.log("Selected style:", style);
+                      // Navigate to generator with selected style
+                      setView("generator");
+                    }}
+                  />
+                  </Suspense>
+                </div>
+
                 {/* Comparison Stats */}
-                <div className="w-full bg-primary text-[#F4F4F0] px-6 py-32">
+                <div id="stats" className="w-full bg-primary text-[#F4F4F0] px-6 py-32">
                   <div className="max-w-[1800px] mx-auto">
-                    <h2 className="text-5xl font-display text-center mb-24 leading-tight text-pretty tracking-tight">
+                    <h2 className="text-5xl font-display text-center mb-16 leading-tight text-pretty tracking-tight">
                       Faster Than CAD.
                       <br />
                       Cheaper Than Outsourcing.
                       <br />
                       Better Than Sketches.
                     </h2>
+                    
+                    <div className="grid md:grid-cols-3 gap-12 text-center mt-16">
+                      {STATS.map((stat, i) => (
+                        <div key={i} className="space-y-2">
+                          <div className="text-5xl md:text-6xl font-display font-medium">
+                            <AnimatedCounter
+                              value={stat.value}
+                              suffix={stat.suffix}
+                              infoTooltip={stat.tooltip}
+                              className="justify-center"
+                            />
+                          </div>
+                          <p className="text-lg text-[#F4F4F0]/80">{stat.label}</p>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
@@ -255,11 +360,13 @@ function App() {
                 </div>
 
                 {/* Testimonials */}
-                <div className="w-full bg-white px-6 py-24">
+                <div id="testimonials" className="w-full bg-white px-6 py-24">
                   <div className="max-w-3xl mx-auto text-center">
                     <p className="text-2xl md:text-3xl font-display italic text-zinc-800 leading-relaxed mb-8 text-pretty">
-                      "Since using Landscape AI, we've increased our close rates
-                      by 40%. Clients love seeing the vision immediately."
+                      "<TypewriterText 
+                        text="Since using Landscape AI, we've increased our close rates by 40%. Clients love seeing the vision immediately."
+                        speed={25}
+                      />"
                     </p>
                     <div className="text-sm font-mono uppercase tracking-widest text-primary">
                       — Shamil Hameed, Milan
@@ -354,12 +461,13 @@ function App() {
                   <h2 className="text-5xl md:text-7xl font-display font-medium mb-12 text-primary opacity-90 text-pretty tracking-tight">
                     Upload Your First Project Photo for Free Today.
                   </h2>
-                  <button
+                  <MagneticButton
                     onClick={() => setView("generator")}
-                    className="inline-flex items-center gap-3 px-10 py-5 bg-primary text-white font-display italic text-xl rounded-full hover:bg-[#3A4A38] transition-colors shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                    variant="secondary"
+                    microcopy="Takes 30 seconds"
                   >
-                    Start Drafting
-                  </button>
+                    <span className="font-display italic text-xl">Start Drafting</span>
+                  </MagneticButton>
                 </div>
               </div>
             )}
@@ -373,6 +481,19 @@ function App() {
               >
                 <Suspense fallback={<LoadingSpinner />}>
                   <Generator />
+                </Suspense>
+              </motion.div>
+            )}
+            {view === "demo" && (
+              <motion.div
+                key="demo"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="flex-1 w-full"
+              >
+                <Suspense fallback={<LoadingSpinner />}>
+                  <WidgetsDemo />
                 </Suspense>
               </motion.div>
             )}

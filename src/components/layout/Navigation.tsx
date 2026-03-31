@@ -1,9 +1,11 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Icon } from "@iconify/react";
+
+type View = "home" | "generator" | "demo";
 
 // Hoist link structure outside component to prevent recreation
-const createLinks = (handleNav: (target: string, view: "home" | "generator") => void) => [
+const createLinks = (handleNav: (target: string, view: View) => void) => [
   {
     name: "About",
     href: "#about",
@@ -15,6 +17,11 @@ const createLinks = (handleNav: (target: string, view: "home" | "generator") => 
     action: () => handleNav("#services", "home"),
   },
   {
+    name: "Widgets Demo",
+    href: "#style-cards",
+    action: () => handleNav("#style-cards", "demo"),
+  },
+  {
     name: "Contact",
     href: "#contact",
     action: () => handleNav("#contact", "home"),
@@ -24,12 +31,12 @@ const createLinks = (handleNav: (target: string, view: "home" | "generator") => 
 export const Navigation = ({
   onNavigate,
 }: {
-  onNavigate: (view: "home" | "generator") => void;
+  onNavigate: (view: View) => void;
 }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   // Helper to handle navigation
-  const handleNav = (target: string, view: "home" | "generator") => {
+  const handleNav = useCallback((target: string, view: View) => {
     onNavigate(view);
     setIsOpen(false);
     // If it's an anchor link with an ID, allow smooth scroll after view switch
@@ -39,9 +46,9 @@ export const Navigation = ({
         element?.scrollIntoView({ behavior: "smooth" });
       }, 100);
     }
-  };
+  }, [onNavigate]);
 
-  const links = useMemo(() => createLinks(handleNav), []);
+  const links = useMemo(() => createLinks(handleNav), [handleNav]);
 
   return (
     <>
@@ -104,9 +111,9 @@ export const Navigation = ({
               className="md:hidden text-primary p-3 ml-auto rounded-full hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               {isOpen ? (
-                <X className="w-5 h-5" aria-hidden="true" />
+                <Icon icon="solar:close-circle-linear" className="w-5 h-5" aria-hidden="true" />
               ) : (
-                <Menu className="w-5 h-5" aria-hidden="true" />
+                <Icon icon="solar:hamburger-menu-linear" className="w-5 h-5" aria-hidden="true" />
               )}
             </button>
           </div>
