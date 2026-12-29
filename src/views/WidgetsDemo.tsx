@@ -26,7 +26,11 @@ const LoadingSpinner = () => (
   </div>
 );
 
-export function WidgetsDemo() {
+type WidgetsDemoProps = {
+  onStyleSelect: (style: { name: string; description: string }) => void;
+};
+
+export function WidgetsDemo({ onStyleSelect }: WidgetsDemoProps) {
   return (
     <div className="min-h-screen w-full bg-[#F4F4F0]">
       {/* Header */}
@@ -60,7 +64,7 @@ export function WidgetsDemo() {
             className="text-lg text-zinc-600 font-light max-w-3xl mx-auto leading-relaxed"
           >
             Three interactive experiences designed to convert visitors into users. Built with
-            Framer Motion, Iconify Solar icons, and Vercel React best practices.
+            Framer Motion, Iconify Solar icons, and React.
           </motion.p>
 
           {/* Widget Navigation */}
@@ -136,10 +140,7 @@ export function WidgetsDemo() {
 
           <Suspense fallback={<LoadingSpinner />}>
             <LandscapeStyleCards
-              onStyleSelect={(style) => {
-                console.log("Selected style:", style);
-                alert(`You selected: ${style.name}\n\nIn production, this would navigate to the generator with pre-selected style.`);
-              }}
+              onStyleSelect={onStyleSelect}
             />
           </Suspense>
         </section>
@@ -182,8 +183,8 @@ export function WidgetsDemo() {
 
           <Suspense fallback={<LoadingSpinner />}>
             <EnhancedComparisonSlider
-              beforeImage="https://www.bhg.com/thmb/XnofJpnpGWEE8gVua1Dt_h75xv4=/750x0/filters:no_upscale():max_bytes(150000):strip_icc()/BHG-English-Garden-Design-101648946-a0b7597b18154b9b9b8e3c8a7873d50d.jpg"
-              afterImage="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=1200&auto=format&fit=crop"
+              beforeImage="/results/tudor-before.webp"
+              afterImage="/results/tudor-desert.webp"
               title="AI-Powered Landscape Transformation"
               subtitle="Drag to reveal the architectural vision"
             />
@@ -205,8 +206,8 @@ export function WidgetsDemo() {
                   </h2>
                   <p className="text-zinc-600 font-light leading-relaxed max-w-3xl">
                     5-question personality quiz that reveals the perfect landscape style. Users
-                    get personalized results with plant lists, materials, and email capture for
-                    style guide download.
+                    get personalized results with plant lists and materials, then can
+                    generate that style.
                   </p>
                   <div className="flex flex-wrap gap-2 mt-4">
                     <span className="px-3 py-1 text-xs font-mono bg-primary/10 text-primary rounded-full">
@@ -214,9 +215,6 @@ export function WidgetsDemo() {
                     </span>
                     <span className="px-3 py-1 text-xs font-mono bg-primary/10 text-primary rounded-full">
                       Progress Bar
-                    </span>
-                    <span className="px-3 py-1 text-xs font-mono bg-primary/10 text-primary rounded-full">
-                      Email Capture
                     </span>
                     <span className="px-3 py-1 text-xs font-mono bg-primary/10 text-primary rounded-full">
                       Card Transitions
@@ -228,7 +226,7 @@ export function WidgetsDemo() {
           </div>
 
           <Suspense fallback={<LoadingSpinner />}>
-            <StyleFinderQuiz />
+            <StyleFinderQuiz onGenerate={onStyleSelect} />
           </Suspense>
         </section>
 

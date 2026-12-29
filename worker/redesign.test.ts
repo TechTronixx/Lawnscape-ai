@@ -1,0 +1,95 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { Env } from "./env";
+import { release, reserve, visitorId, type CounterStore } from "./quota";
+import { buildPrompt, redesign } from "./redesign";
+
+const mapStore = (): CounterStore => {
+  const map = new Map<string, number>();
+  return { get: (k) => map.get(k), put: (k, v) => void map.set(k, v) };
+};
+
+const run = vi.fn();
+let env: Env;
+
+beforeEach(() => {
+  run.mockReset().mockResolvedValue({ image: "aW1hZ2U=" });
+  const store = mapStore();
+  const quota = {
+    reserve: async (v: string) => reserve(store, v, 2, 3),
+    release: async (v: string) => release(store, v),
+  };
+  env = {
+    AI: { run },
+    QUOTA: { idFromName: (name: string) => name, get: () => quota },
+    IMAGES_PER_VISITOR: 2,
+    IMAGES_PER_DAY: 3,
+  } as unknown as Env;
+});
+
+function send(fields: Record<string, string | Blob> = {}, ip = "1.1.1.1") {
+  const form = new FormData();
+  const all = {
+    photo: new Blob(["photo"], { type: "image/png" }),
+    prompt: "a desert garden",
+    width: "1024",
+    height: "688",
+    ...fields,
+  };
+  for (const [key, value] of Object.entries(all)) form.append(key, value);
+  return redesign(
+    new Request("https://site.test/api/redesign", {
+      method: "POST",
+      body: form,
+      headers: { "CF-Connecting-IP": ip },
+    }),
+    env
+  );
+}
+
+describe("POST /api/redesign", () => {
+  it("sends the photo, size and wrapped prompt to the model", async () => {
+    const response = await send();
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ image: "aW1hZ2U=" });
+
+    const { multipart } = run.mock.calls[0][1];
+    const sent = await new Response(multipart.body, {
+      headers: { "Content-Type": multipart.contentType },
+    }).formData();
+    expect(sent.get("prompt")).toBe(buildPrompt("a desert garden"));
+    expect(sent.get("width")).toBe("1024");
+    expect(sent.get("input_image_0")).toBeInstanceOf(Blob);
+  });
+
+  it.each([
+    ["no description", { prompt: "  " }, 400],
+    ["a long description", { prompt: "x".repeat(501) }, 400],
+    ["a file that isn't a photo", { photo: new Blob(["x"], { type: "text/html" }) }, 400],
+    ["a size the model can't make", { width: "4000" }, 400],
+    ["a huge photo", { photo: new Blob([new Uint8Array(2 * 1024 * 1024 + 1)], { type: "image/png" }) }, 413],
+  ])("rejects %s without calling the model", async (_name, fields, status) => {
+    expect((await send(fields)).status).toBe(status);
+    expect(run).not.toHaveBeenCalled();
+  });
+
+  it("stops a visitor after 2 images, and the site after 3", async () => {
+    expect((await send()).status).toBe(200);
+    expect((await send()).status).toBe(200);
+    expect((await send()).status).toBe(429);
+    expect((await send({}, "2.2.2.2")).status).toBe(200);
+    expect((await send({}, "3.3.3.3")).status).toBe(429);
+    expect(run).toHaveBeenCalledTimes(3);
+  });
+
+  it("doesn't count failed images", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    run.mockRejectedValue(new Error("busy"));
+    for (let i = 0; i < 4; i++) expect((await send()).status).toBe(502);
+  });
+});
+
+it("doesn't store the visitor's IP address", async () => {
+  const id = await visitorId("1.1.1.1", "2026-12-29");
+  expect(id).not.toContain("1.1.1.1");
+  expect(id).not.toBe(await visitorId("1.1.1.1", "2026-12-30"));
+});

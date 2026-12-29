@@ -23,30 +23,30 @@ type EnhancedComparisonSliderProps = {
 const DEFAULT_HOTSPOTS: Hotspot[] = [
   {
     id: "1",
-    x: 25,
-    y: 40,
-    title: "Native Plant Integration",
-    description: "Drought-resistant native species replace water-intensive lawn",
-    beforeLabel: "Generic grass",
-    afterLabel: "Native wildflowers",
+    x: 15,
+    y: 78,
+    title: "Drought-Friendly Planting",
+    description: "Agave and lavender replace the lawn",
+    beforeLabel: "Grass lawn",
+    afterLabel: "Agave and lavender",
   },
   {
     id: "2",
-    x: 65,
-    y: 30,
-    title: "Hardscape Refinement",
-    description: "Natural stone pathway with permeable surface for drainage",
-    beforeLabel: "Concrete slab",
-    afterLabel: "Natural stone",
+    x: 50,
+    y: 85,
+    title: "New Path",
+    description: "Warm stone paving leads to the front door",
+    beforeLabel: "Grey paving",
+    afterLabel: "Warm stone",
   },
   {
     id: "3",
-    x: 50,
-    y: 70,
-    title: "Lighting Design",
-    description: "Strategic uplighting creates depth and evening ambiance",
-    beforeLabel: "No lighting",
-    afterLabel: "Architectural lighting",
+    x: 55,
+    y: 40,
+    title: "Same House",
+    description: "The walls, windows and roof stay as they were",
+    beforeLabel: "Original house",
+    afterLabel: "Unchanged",
   },
 ];
 
@@ -167,24 +167,8 @@ export function EnhancedComparisonSlider({
             onMouseDown={handleMouseDown}
             onTouchStart={handleMouseDown}
           >
-            {/* Before Image */}
+            {/* After image */}
             <div className="absolute inset-0 w-full h-full">
-              <img
-                src={beforeImage}
-                alt="Original landscape before transformation"
-                className="w-full h-full object-cover"
-                draggable={false}
-              />
-              <div className="absolute top-6 left-6 px-4 py-2 bg-black/60 backdrop-blur-sm text-white text-sm font-mono uppercase tracking-wider rounded-full border border-white/20">
-                Before
-              </div>
-            </div>
-
-            {/* After Image (Clipped) */}
-            <div
-              className="absolute inset-0 w-full h-full overflow-hidden"
-              style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
-            >
               <img
                 src={afterImage}
                 alt="Transformed landscape design by AI"
@@ -193,6 +177,22 @@ export function EnhancedComparisonSlider({
               />
               <div className="absolute top-6 right-6 px-4 py-2 bg-primary/90 backdrop-blur-sm text-white text-sm font-mono uppercase tracking-wider rounded-full border border-white/20">
                 After
+              </div>
+            </div>
+
+            {/* Before image, clipped to the left of the handle */}
+            <div
+              className="absolute inset-0 w-full h-full overflow-hidden"
+              style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
+            >
+              <img
+                src={beforeImage}
+                alt="Original landscape before transformation"
+                className="w-full h-full object-cover"
+                draggable={false}
+              />
+              <div className="absolute top-6 left-6 px-4 py-2 bg-black/60 backdrop-blur-sm text-white text-sm font-mono uppercase tracking-wider rounded-full border border-white/20">
+                Before
               </div>
             </div>
 

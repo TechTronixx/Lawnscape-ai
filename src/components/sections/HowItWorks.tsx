@@ -47,7 +47,7 @@ export function HowItWorks() {
               })}
           className="text-sm sm:text-base text-zinc-600 font-body max-w-xs"
         >
-          Three simple steps to automate your landscape visualization.
+          Three simple steps from photo to garden.
         </motion.p>
       </div>
 
@@ -96,8 +96,8 @@ export function HowItWorks() {
 
           <h3 className="text-3xl text-zinc-900 font-display mb-3">Snap</h3>
           <p className="text-zinc-600 font-body leading-relaxed text-pretty">
-            Upload a photo of the existing site. Our AI reads the terrain
-            instantly.
+            Upload a photo of the existing site. Works best when the
+            house and the ground are both in view.
           </p>
         </motion.div>
 
@@ -150,8 +150,8 @@ export function HowItWorks() {
             <div className="absolute inset-0 p-4">
               <div className="w-full h-full rounded-xl overflow-hidden relative">
                 <img
-                  src="https://images.unsplash.com/photo-1598902108854-10e335adac99?q=80&w=800&auto=format&fit=crop"
-                  alt="Example of a rendered landscape design"
+                  src="/results/tudor-tropical.webp"
+                  alt="Tudor house redesigned with a tropical garden"
                   width={400}
                   height={300}
                   className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700 motion-reduce:group-hover:scale-100"
@@ -168,8 +168,8 @@ export function HowItWorks() {
             Visualize
           </h3>
           <p className="text-zinc-600 font-body leading-relaxed text-pretty">
-            Generate high-fidelity renders to communicate your design intent
-            instantly.
+            See the same house with a new garden, and drag to compare it with
+            the original.
           </p>
         </motion.div>
       </div>

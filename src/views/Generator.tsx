@@ -3,8 +3,8 @@ import { motion } from "framer-motion";
 import { UploadZone } from "../components/ui/UploadZone";
 import { PromptInput } from "../components/ui/PromptInput";
 import { ComparisonSlider } from "../components/ui/ComparisonSlider";
-import { ArrowLeft, AlertCircle, Download } from "lucide-react";
-import { generateLandscape } from "../lib/krea";
+import { ArrowLeft, AlertCircle, Download, RefreshCw } from "lucide-react";
+import { redesignGarden } from "../lib/redesign";
 
 type Step = "upload" | "prompt" | "generating" | "result";
 
@@ -17,15 +17,18 @@ const LANDSCAPE_STYLES = [
   "Tropical",
 ] as const;
 
-export const Generator = () => {
+interface GeneratorProps {
+  initialPrompt?: string;
+}
+
+export const Generator = ({ initialPrompt = "" }: GeneratorProps) => {
   const [step, setStep] = useState<Step>("upload");
   const [originalImage, setOriginalImage] = useState<string | null>(null);
   const [originalFile, setOriginalFile] = useState<File | null>(null);
   const [generatedImage, setGeneratedImage] = useState<string | null>(null);
-  const [prompt, setPrompt] = useState("");
+  const [prompt, setPrompt] = useState(initialPrompt);
   const [error, setError] = useState<string | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
-  const [statusMessage, setStatusMessage] = useState<string>("Drafting Geometry...");
   const abortControllerRef = useRef<AbortController | null>(null);
 
   // Cleanup Object URLs to prevent memory leaks
@@ -36,6 +39,14 @@ export const Generator = () => {
       }
     };
   }, [originalImage]);
+
+  useEffect(() => {
+    return () => {
+      if (generatedImage) {
+        URL.revokeObjectURL(generatedImage);
+      }
+    };
+  }, [generatedImage]);
 
   const handleImageSelect = useCallback((file: File) => {
     const url = URL.createObjectURL(file);
@@ -51,28 +62,21 @@ export const Generator = () => {
     setStep("generating");
     setError(null);
     setIsGenerating(true);
-    setStatusMessage("Starting generation...");
 
-    try {
-      const result = await generateLandscape({
-        sourceImage: originalFile,
-        prompt: prompt.trim(),
-        onStatusUpdate: (status) => setStatusMessage(status),
-      });
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+    const result = await redesignGarden(originalFile, prompt.trim(), controller.signal);
+    // The person went back to upload while this was running
+    if (controller.signal.aborted) return;
 
-      if (result.success) {
-        setGeneratedImage(result.imageUrl);
-        setStep("result");
-      } else {
-        setError(result.error);
-        setStep("prompt");
-      }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Generation failed. Please try again.");
+    if (result.success) {
+      setGeneratedImage(result.imageUrl);
+      setStep("result");
+    } else {
+      setError(result.error);
       setStep("prompt");
-    } finally {
-      setIsGenerating(false);
     }
+    setIsGenerating(false);
   }, [originalFile, prompt]);
 
   const handleReset = useCallback(() => {
@@ -84,7 +88,6 @@ export const Generator = () => {
     setOriginalImage(null);
     setOriginalFile(null);
     setGeneratedImage(null);
-    setPrompt("");
     setError(null);
     setIsGenerating(false);
   }, []);
@@ -94,7 +97,7 @@ export const Generator = () => {
     
     const link = document.createElement("a");
     link.href = generatedImage;
-    link.download = `lawnscape-ai-${Date.now()}.png`;
+    link.download = `lawnscape-ai-${Date.now()}.jpg`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -155,10 +158,10 @@ export const Generator = () => {
                     </div>
                     <div className="text-center space-y-2">
                       <h3 className="text-2xl font-display text-primary animate-pulse motion-reduce:animate-none">
-                        {statusMessage}
+                        Designing your garden...
                       </h3>
                       <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                        Powered by Krea.ai
+                        Usually takes a few seconds
                       </p>
                     </div>
                   </div>
@@ -180,10 +183,11 @@ export const Generator = () => {
                         Download
                       </button>
                       <button
-                        onClick={() => alert("Curated to Gallery")}
-                        className="bg-white/90 backdrop-blur text-primary px-6 py-3 rounded-full font-display italic shadow-lg hover:bg-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                        onClick={handleGenerate}
+                        className="bg-white/90 backdrop-blur text-primary px-6 py-3 rounded-full font-display italic shadow-lg hover:bg-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 flex items-center gap-2"
                       >
-                        Curate to Gallery
+                        <RefreshCw className="w-4 h-4" aria-hidden="true" />
+                        Try Again
                       </button>
                     </div>
                   </div>
@@ -216,9 +220,9 @@ export const Generator = () => {
                 {step === "prompt" &&
                   "Describe the architectural atmosphere and landscape elements you wish to integrate. Be precise."}
                 {step === "generating" &&
-                  "Our engine is evaluating terrain topology and generating photorealistic hardscape proposals."}
+                  "The AI is redesigning the garden and keeping your house as it is."}
                 {step === "result" &&
-                  "Review the generated proposal. Drag the slider to compare with the original condition."}
+                  "Drag the slider to compare with the original. This is an AI concept, not a building plan, and it can get details wrong. Trying again uses one of today's free designs."}
               </p>
 
               {step === "prompt" && (

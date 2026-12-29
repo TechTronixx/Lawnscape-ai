@@ -12,7 +12,7 @@ const createLinks = (handleNav: (target: string, view: View) => void) => [
     action: () => handleNav("#about", "home"),
   },
   {
-    name: "Services",
+    name: "Features",
     href: "#services",
     action: () => handleNav("#services", "home"),
   },

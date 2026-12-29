@@ -4,6 +4,32 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and this project adheres
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- A Cloudflare Worker that makes the images, with free daily limits per visitor and for the whole site.
+- Real before and after examples from the photo test.
+- "Try again" on the result page. Style cards and the quiz now fill in the description.
+- Tests for the server, and docs for the design, the AI choice, the test and the build.
+
+### Changed
+
+- Images come from FLUX.2 klein 4B on Cloudflare Workers AI instead of Krea.ai.
+- Hosting needs Cloudflare, because the app now has a server part.
+
+### Fixed
+
+- The Krea token was visible to every visitor. The app no longer needs a token.
+- The before photo no longer shifts while the slider moves, and the Before and After labels match their sides.
+- Choosing a style card now carries that style into the generator.
+
+### Removed
+
+- Made-up project names, usage numbers and a testimonial, plus filler text and broken or unrelated images.
+- The quiz email form, which said a guide was on its way but sent nothing.
+- Page addresses for a website that isn't this one. Add the real address at launch.
+
 ## [1.0.0] - 2026-07-21
 
 First public release.

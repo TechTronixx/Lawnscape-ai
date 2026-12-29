@@ -1,0 +1,28 @@
+# Build log
+
+What was done, in order.
+
+**25 December 2026**
+
+1. Read the code of Lawnscape AI and the Dubai demo. Lawnscape's build passes; its lint check has 1 error, in `TypewriterText.tsx`.
+2. Compared free AI options. Chose Cloudflare Workers AI, because the Krea API needs a paid balance and Gemini has no free image model.
+3. Wrote the merge plan and chose one Dubai villa flow over separate tabs.
+4. Signed in to Cloudflare and opened the Workers AI token form.
+5. Picked 10 test photos on Wikimedia Commons and downloaded 2. Wikimedia refused most of the other downloads because its policy asks automated tools for a contact.
+6. Created the Cloudflare token and used it for the test only. The real app gets a new one.
+7. Wrote a small Python script and redesigned the first 2 photos.
+8. Wikimedia kept refusing the other downloads, so picked 8 free Unsplash photos instead.
+9. Redesigned all 10 photos in 2 styles, 20 images in total. 8 of 10 passed, and the bar was 7. Chose FLUX.2 klein 4B.
+
+**29 December 2026**
+
+10. The friend agreed to the plan. Started a branch called `feature/dubai-villa-advisor`.
+11. Built a small Cloudflare server that makes the images, so no secret key is in the browser. Removed Krea.
+12. Added free limits: 2 designs per visitor and 60 per day for the site. Wrote 9 tests for the server.
+13. Connected the upload page to the new server and added "Try again".
+14. Replaced made-up project names, numbers and a testimonial with the real photo test results. Removed filler text and an email form that sent nothing.
+15. Fixed the before and after sliders. One moved the photo while dragging and the other had its labels on the wrong sides.
+16. Cloudflare's tools had changed their settings file, so moved the settings to `cloudflare.config.ts`.
+17. Checked the tests, lint and build, and tried the app in a browser with a stand-in for the AI. The real AI hasn't been called through the new server yet.
+18. Wrote the README, the how-it-works page, the AI choice page and the test results page.
+19. Saved everything as one commit on the branch. Next: put it on GitHub, then build the Dubai buying questions.

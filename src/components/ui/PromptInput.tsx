@@ -36,6 +36,7 @@ export const PromptInput = ({
           className="w-full h-40 bg-white border border-black/10 rounded-xl p-6 text-lg font-light focus:outline-none focus:border-black/30 focus:ring-2 focus:ring-primary/20 resize-none transition-colors placeholder:text-muted-foreground/50"
           disabled={isGenerating}
           autoComplete="off"
+          maxLength={500}
         />
         <div className="absolute bottom-4 right-4">
           <span

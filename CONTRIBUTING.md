@@ -19,18 +19,19 @@ Open your pull request against `development`. Changes are merged to `main` when 
 
 ```bash
 bun install
-cp .env.example .env      # add your Krea token
+bunx cf auth login        # free Cloudflare account
 bun run dev
 ```
 
-Requires [Bun](https://bun.sh) (or Node 18+) and a [Krea.ai](https://www.krea.ai) API token.
+Requires [Bun](https://bun.sh) (or Node 22+) and a free [Cloudflare](https://dash.cloudflare.com/sign-up) account.
 
 ## Before you submit
 
 - Run the linter: `bun run lint`
+- Run the tests: `bun run test`
 - Confirm a production build succeeds: `bun run build`
-- Never commit `.env`, API tokens, or other secrets. `.env` is gitignored — keep it that way.
-- Do not commit build output (`dist/`) or `node_modules/`.
+- Never commit API tokens or other secrets, and never put one in a variable that starts with `VITE_`, because those are visible to every visitor.
+- Do not commit build output (`.cloudflare/`) or `node_modules/`.
 - Keep pull requests focused. One logical change per PR is easier to review.
 
 ## Reporting issues

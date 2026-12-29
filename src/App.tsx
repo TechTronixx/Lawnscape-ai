@@ -7,7 +7,6 @@ import { TextReveal } from "./components/ui/TextReveal";
 import { ScrollInvitation } from "./components/ui/ScrollInvitation";
 import { ProgressDots } from "./components/ui/ProgressDots";
 import { MagneticButton } from "./components/ui/MagneticButton";
-import { TypewriterText } from "./components/ui/TypewriterText";
 import { AnimatedCounter } from "./components/ui/AnimatedCounter";
 
 // Lazy load heavy components (bundle-dynamic-imports)
@@ -36,25 +35,11 @@ const WidgetsDemo = lazy(() =>
 );
 
 // Hoisted static data (rendering-hoist-jsx)
-const SELECTED_WORKS = [
-  {
-    title: "Villa Ascenti",
-    loc: "Tuscany, Italy",
-    img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=800&auto=format&fit=crop",
-    insight: "Tuscan villa with olive grove integration",
-  },
-  {
-    title: "Kyoto Retreat",
-    loc: "Kyoto, Japan",
-    img: "https://images.squarespace-cdn.com/content/v1/674bbab9cd4a1b3a64fa3678/1733095656226-EEBSK0XK6Z07XNMMQ86B/unsplash-image-jUxMsNZZCJ8.jpg",
-    insight: "Zen garden with traditional stone elements",
-  },
-  {
-    title: "Palm Springs Modern",
-    loc: "California, USA",
-    img: "https://images.ctfassets.net/wlzmdirin2hy/3ty7PtLfNs6wjMaUYUuepw/1d95221979a9500a99fca61209ca3398/LX_LA89_HOM_Brunetz_La_Estrella_Front_1.jpg?w=3840&q=100",
-    insight: "Desert modern with native plantings",
-  },
+// Real output from the photo test, unedited. See docs/test-results.md.
+const TEST_RESULTS = [
+  { title: "Tudor House", style: "Desert", slug: "tudor", after: "desert" },
+  { title: "Red Brick House", style: "Tropical", slug: "red-brick", after: "tropical" },
+  { title: "White Porch House", style: "Desert", slug: "white-porch", after: "desert" },
 ] as const;
 
 const VALUE_PROPS = [
@@ -73,30 +58,30 @@ const VALUE_PROPS = [
   },
 ] as const;
 
-const SERVICES = [
-  "Residential Planning",
-  "Commercial Landscapes",
-  "Urban integration",
-  "Botanical Curation",
+const FEATURES = [
+  "Keeps your house, changes the garden",
+  "Six garden styles, or describe your own",
+  "Before and after comparison",
+  "Free to use, no sign-up",
 ] as const;
 
 const PROGRESS_SECTIONS = [
   { id: "hero", label: "Home" },
-  { id: "works", label: "Selected Works" },
+  { id: "works", label: "Test Results" },
   { id: "value-props", label: "Why Choose Us" },
   { id: "comparison", label: "Compare" },
   { id: "styles", label: "Styles" },
   { id: "stats", label: "Stats" },
-  { id: "testimonials", label: "Testimonials" },
   { id: "about", label: "About" },
-  { id: "services", label: "Services" },
+  { id: "services", label: "Features" },
   { id: "contact", label: "Contact" },
 ] as const;
 
+// From the photo test in docs/test-results.md
 const STATS = [
-  { value: 40, suffix: "%", label: "Higher Close Rate", tooltip: "Based on user surveys" },
-  { value: 30, suffix: "s", label: "Generation Time", tooltip: "Average processing time" },
-  { value: 500, suffix: "+", label: "Projects Created", tooltip: "Since launch" },
+  { value: 10, suffix: "", label: "Homes Tested", tooltip: "Two garden styles each" },
+  { value: 8, suffix: "/10", label: "Kept the Same House", tooltip: "In both styles, checked by eye" },
+  { value: 4, suffix: "s", label: "Longest Wait per Image", tooltip: "Rounded up from 3.7 seconds" },
 ] as const;
 
 // Loading fallback component
@@ -120,6 +105,20 @@ function App() {
     return "home";
   });
 
+  // Carries the chosen style card into the generator
+  const [startingPrompt, setStartingPrompt] = useState("");
+
+  const navigate = (next: "home" | "generator" | "demo") => {
+    setStartingPrompt("");
+    setView(next);
+  };
+
+  const startWithStyle = (style: { name: string; description: string }) => {
+    setStartingPrompt(`${style.name} style. ${style.description}`);
+    setView("generator");
+    window.scrollTo(0, 0);
+  };
+
   // Parallax effect for hero headline
   const { scrollY } = useScroll();
   const heroParallaxY = useTransform(scrollY, [0, 500], [0, 150]);
@@ -128,7 +127,7 @@ function App() {
     <SmoothScroll>
       <Shell>
         <div className="vignette" />
-        <Navigation onNavigate={setView} />
+        <Navigation onNavigate={navigate} />
 
         <main className="flex-1 flex flex-col min-h-screen pt-0">
           <AnimatePresence mode="wait">
@@ -194,68 +193,58 @@ function App() {
                   <ScrollInvitation />
                 </div>
 
-                {/* Selected Works */}
+                {/* Test Results */}
                 <div id="works" className="w-full bg-linear-to-b from-[#F4F4F0] to-white px-6 py-24 border-b border-primary/10">
                   <div className="max-w-[1800px] mx-auto">
-                    <div className="flex justify-between items-end mb-12">
+                    <div className="mb-12 space-y-4">
                       <h2 className="text-4xl font-display font-medium text-primary text-pretty tracking-tight">
-                        Selected Works
+                        Real Test Results
                       </h2>
-                      <button
-                        type="button"
-                        className="hidden md:block text-sm font-mono uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded"
-                      >
-                        View All Archive
-                      </button>
+                      <p className="text-zinc-600 font-light">
+                        Straight from the AI, with no retouching.
+                      </p>
                     </div>
 
-                    <motion.div 
+                    <motion.div
                       className="grid md:grid-cols-3 gap-8"
                       initial="hidden"
                       whileInView="visible"
                       viewport={{ once: true, margin: "-100px" }}
                       variants={{
                         hidden: {},
-                        visible: { transition: { staggerChildren: 0.1 } }
+                        visible: { transition: { staggerChildren: 0.1 } },
                       }}
                     >
-                      {SELECTED_WORKS.map((item, i) => (
-                        <motion.button
-                          key={i}
-                          type="button"
+                      {TEST_RESULTS.map((item) => (
+                        <motion.div
+                          key={item.slug}
                           variants={{
                             hidden: { opacity: 0, y: 30 },
-                            visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
-                          }}
-                          className="group cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-md transition-transform duration-300 hover:-translate-y-2"
-                          style={{
-                            transitionProperty: "transform, box-shadow",
+                            visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
                           }}
                         >
-                          <div className="aspect-4/5 overflow-hidden rounded-md mb-4 bg-gray-100 relative shadow-lg group-hover:shadow-2xl transition-shadow duration-300">
-                            <img
-                              src={item.img}
-                              alt={item.title}
-                              width={400}
-                              height={500}
-                              className="w-full h-full object-cover transition-all duration-700 group-hover:scale-105 filter grayscale group-hover:grayscale-0 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                              loading="lazy"
-                            />
-                            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors" />
+                          <div className="space-y-2 mb-4">
+                            {(["before", item.after] as const).map((image) => (
+                              <img
+                                key={image}
+                                src={`/results/${item.slug}-${image}.webp`}
+                                alt={
+                                  image === "before"
+                                    ? `${item.title}, original photo`
+                                    : `${item.title} with a ${image} garden`
+                                }
+                                width={1024}
+                                height={688}
+                                className="w-full aspect-3/2 object-cover rounded-md bg-gray-100 shadow-lg"
+                                loading="lazy"
+                              />
+                            ))}
                           </div>
-                          
-                          {/* Insight reveal */}
-                          <p className="text-sm text-primary font-medium opacity-0 group-hover:opacity-100 -translate-y-1 group-hover:translate-y-0 transition-all duration-200 mb-2">
-                            {item.insight} →
-                          </p>
-                          
-                          <h3 className="text-xl font-display text-primary">
-                            {item.title}
-                          </h3>
+                          <h3 className="text-xl font-display text-primary">{item.title}</h3>
                           <p className="text-xs font-mono uppercase text-muted-foreground mt-1">
-                            {item.loc}
+                            {item.style} garden
                           </p>
-                        </motion.button>
+                        </motion.div>
                       ))}
                     </motion.div>
                   </div>
@@ -287,13 +276,13 @@ function App() {
                 <div id="comparison" className="w-full bg-white px-6 py-32">
                   <div className="max-w-[1200px] mx-auto text-center space-y-12">
                     <h2 className="text-3xl font-display italic text-primary text-pretty">
-                      "Drag the Slider to See the Transformation"
+                      Drag the Slider to See a Real Result
                     </h2>
                     <div className="aspect-video">
                       <Suspense fallback={<LoadingSpinner />}>
                         <ComparisonSlider
-                          beforeImage="https://www.bhg.com/thmb/XnofJpnpGWEE8gVua1Dt_h75xv4=/750x0/filters:no_upscale():max_bytes(150000):strip_icc()/BHG-English-Garden-Design-101648946-a0b7597b18154b9b9b8e3c8a7873d50d.jpg"
-                          afterImage="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=1200&auto=format&fit=crop"
+                          beforeImage="/results/pool-villa-before.webp"
+                          afterImage="/results/pool-villa-desert.webp"
                         />
                       </Suspense>
                     </div>
@@ -309,11 +298,7 @@ function App() {
                 <div id="styles">
                   <Suspense fallback={<LoadingSpinner />}>
                     <LandscapeStyleCards
-                    onStyleSelect={(style) => {
-                      console.log("Selected style:", style);
-                      // Navigate to generator with selected style
-                      setView("generator");
-                    }}
+                    onStyleSelect={startWithStyle}
                   />
                   </Suspense>
                 </div>
@@ -322,11 +307,7 @@ function App() {
                 <div id="stats" className="w-full bg-primary text-[#F4F4F0] px-6 py-32">
                   <div className="max-w-[1800px] mx-auto">
                     <h2 className="text-5xl font-display text-center mb-16 leading-tight text-pretty tracking-tight">
-                      Faster Than CAD.
-                      <br />
-                      Cheaper Than Outsourcing.
-                      <br />
-                      Better Than Sketches.
+                      Tested on Real Homes.
                     </h2>
                     
                     <div className="grid md:grid-cols-3 gap-12 text-center mt-16">
@@ -359,21 +340,6 @@ function App() {
                   </div>
                 </div>
 
-                {/* Testimonials */}
-                <div id="testimonials" className="w-full bg-white px-6 py-24">
-                  <div className="max-w-3xl mx-auto text-center">
-                    <p className="text-2xl md:text-3xl font-display italic text-zinc-800 leading-relaxed mb-8 text-pretty">
-                      "<TypewriterText 
-                        text="Since using Landscape AI, we've increased our close rates by 40%. Clients love seeing the vision immediately."
-                        speed={25}
-                      />"
-                    </p>
-                    <div className="text-sm font-mono uppercase tracking-widest text-primary">
-                      — Shamil Hameed, Milan
-                    </div>
-                  </div>
-                </div>
-
                 {/* General Sections */}
                 <div
                   id="about"
@@ -387,14 +353,10 @@ function App() {
                       Heritage Meets Innovation.
                     </h2>
                     <p className="text-zinc-600 font-light leading-relaxed max-w-2xl mx-auto">
-                      Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                      Sed do eiusmod tempor incididunt ut labore et dolore magna
-                      aliqua. Ut enim ad minim veniam, quis nostrud exercitation
-                      ullamco laboris nisi ut aliquip ex ea commodo consequat.
-                      Duis aute irure dolor in reprehenderit in voluptate velit
-                      esse cillum dolore eu fugiat nulla pariatur. Excepteur
-                      sint occaecat cupidatat non proident, sunt in culpa qui
-                      officia deserunt mollit anim id est laborum.
+                      Lawnscape started as a tool for picturing a garden before
+                      anyone digs. You upload one photo, pick a style, and see
+                      the same house with new ground, planting and paths. The
+                      results are concepts to talk about, not building plans.
                     </p>
                   </div>
                 </div>
@@ -404,27 +366,27 @@ function App() {
                     <div className="grid md:grid-cols-2 gap-16 items-center">
                       <div className="space-y-8">
                         <span className="text-sm font-mono uppercase tracking-widest text-primary">
-                          Services
+                          Features
                         </span>
                         <h2 className="text-4xl md:text-5xl font-display font-medium text-zinc-900 text-pretty tracking-tight">
-                          Comprehensive Design Intelligence.
+                          One Photo In, a New Garden Out.
                         </h2>
                         <ul className="space-y-6">
-                          {SERVICES.map((service) => (
+                          {FEATURES.map((feature) => (
                             <li
-                              key={service}
+                              key={feature}
                               className="flex items-center gap-4 text-xl font-display text-zinc-700"
                             >
                               <div className="w-2 h-2 rounded-full bg-primary" />
-                              {service}
+                              {feature}
                             </li>
                           ))}
                         </ul>
                       </div>
                       <div className="aspect-square bg-zinc-100 rounded-2xl overflow-hidden relative group">
                         <img
-                          src="https://snipboard.io/wXfPAV.jpg"
-                          alt="Services"
+                          src="/results/red-brick-desert.webp"
+                          alt="Red brick house redesigned with a desert garden"
                           width={600}
                           height={600}
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter grayscale group-hover:grayscale-0 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
@@ -445,13 +407,15 @@ function App() {
                       Start Your Transformation.
                     </h2>
                     <p className="text-zinc-400 font-light text-xl">
-                      Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                      Found a bug or have an idea? Tell us on GitHub.
                     </p>
                     <a
-                      href="mailto:hello@lawnscape.ai"
+                      href="https://github.com/TechTronixx/Lawnscape-ai/issues"
+                      target="_blank"
+                      rel="noreferrer"
                       className="inline-block text-3xl md:text-5xl font-mono underline decoration-primary decoration-2 underline-offset-8 hover:text-primary transition-colors"
                     >
-                      hello@lawnscape.ai
+                      Open an issue
                     </a>
                   </div>
                 </div>
@@ -464,7 +428,7 @@ function App() {
                   <MagneticButton
                     onClick={() => setView("generator")}
                     variant="secondary"
-                    microcopy="Takes 30 seconds"
+                    microcopy="Two free designs a day"
                   >
                     <span className="font-display italic text-xl">Start Drafting</span>
                   </MagneticButton>
@@ -480,7 +444,7 @@ function App() {
                 className="flex-1 w-full"
               >
                 <Suspense fallback={<LoadingSpinner />}>
-                  <Generator />
+                  <Generator initialPrompt={startingPrompt} />
                 </Suspense>
               </motion.div>
             )}
@@ -493,7 +457,7 @@ function App() {
                 className="flex-1 w-full"
               >
                 <Suspense fallback={<LoadingSpinner />}>
-                  <WidgetsDemo />
+                  <WidgetsDemo onStyleSelect={startWithStyle} />
                 </Suspense>
               </motion.div>
             )}
