@@ -1,6 +1,7 @@
 import type { Env } from "./env";
 import { quotaFor, utcDay, visitorId } from "./quota";
 import { readBody } from "./request";
+import { isAllowed } from "./screen";
 
 const MODEL = "@cf/black-forest-labs/flux-2-klein-4b";
 const MAX_PROMPT = 500;
@@ -67,6 +68,11 @@ export async function redesign(request: Request, env: Env): Promise<Response> {
 
   let result: { image?: string };
   try {
+    // A refusal counts as a use, so nobody can keep trying until something gets through.
+    if (!(await isAllowed(env, photo, style))) {
+      return fail(422, "Use a photo of a house or garden, and describe only the garden. This try counted.");
+    }
+
     const input = new FormData();
     input.append("input_image_0", photo, "photo");
     input.append("prompt", buildPrompt(style));

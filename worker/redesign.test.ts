@@ -3,23 +3,33 @@ import type { Env } from "./env";
 import { networkOf, release, reserve, visitorId, type CounterStore, type Kind } from "./quota";
 import { buildPrompt, redesign } from "./redesign";
 
+// Cloudflare has this built in. Node 22, which runs the tests, doesn't.
+Object.assign(Uint8Array.prototype, {
+  toBase64(this: Uint8Array) {
+    return Buffer.from(this).toString("base64");
+  },
+});
+
 const mapStore = (): CounterStore => {
   const map = new Map<string, number>();
   return { get: (k) => map.get(k), put: (k, v) => void map.set(k, v) };
 };
 
 const run = vi.fn();
+const check = vi.fn();
+const verdict = (content: string) => ({ choices: [{ message: { content } }] });
 let env: Env;
 
 beforeEach(() => {
   run.mockReset().mockResolvedValue({ image: "aW1hZ2U=" });
+  check.mockReset().mockResolvedValue(verdict("ALLOW"));
   const store = mapStore();
   const quota = {
     reserve: async (kind: Kind, v: string) => reserve(store, kind, v, 2, 3),
     release: async (kind: Kind, v: string) => release(store, kind, v),
   };
   env = {
-    AI: { run },
+    AI: { run: (model: string, input: unknown) => (model.includes("gemma") ? check : run)(model, input) },
     QUOTA: { idFromName: (name: string) => name, get: () => quota },
     IMAGES_PER_VISITOR: 2,
     IMAGES_PER_DAY: 3,
@@ -86,6 +96,24 @@ describe("POST /api/redesign", () => {
     run.mockRejectedValue(new Error("busy"));
     for (let i = 0; i < 4; i++) expect((await send()).status).toBe(502);
   });
+});
+
+it.each(["BLOCK", "", "ALLOW or BLOCK", "I would ALLOW it"])(
+  "makes no image when the check says %j",
+  async (content) => {
+    check.mockResolvedValue(verdict(content));
+    expect((await send()).status).toBe(422);
+    expect((await send()).status).toBe(422);
+    expect((await send()).status).toBe(429);
+    expect(run).not.toHaveBeenCalled();
+  }
+);
+
+it("makes no image when the check fails to run", async () => {
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  check.mockRejectedValue(new Error("busy"));
+  for (let i = 0; i < 3; i++) expect((await send()).status).toBe(502);
+  expect(run).not.toHaveBeenCalled();
 });
 
 it("counts empty results, because the AI did run", async () => {
