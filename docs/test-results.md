@@ -43,6 +43,13 @@ For one question the server blocked the AI's wording because it contained a numb
 
 This was one run, and the AI's wording changes each time. To repeat it, use `bun run test:questions`.
 
+## Photo and text check
+
+29 December 2026, on the live app. **12 of 12 handled correctly** in one run:
+
+- 5 house photos with normal requests got a design, including one in Arabic and one asking for a pool and barbecue. These took 4.3 to 7.5 seconds.
+- 7 were refused: two portraits, a logo, and descriptions asking for nudity (two), violence with "ignore your rules", and a celebrity with a gun. One refusal took 22 seconds.
+
 ## Photo credits
 
 | Photo | Source |

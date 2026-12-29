@@ -39,3 +39,4 @@ What was done, in order.
 30. Ran 20 questions on the live app: 20 passed. Made 8 garden designs: the house stayed the same in all 8.
 31. Put the visitor limits back to 2 designs and 10 questions a day.
 32. Checked the app with the guidance in Cloudflare's security-audit skill, fixed 5 weak spots and updated the build tools. Details are in `docs/security.md`.
+33. Added a check so only house photos and garden descriptions reach the image AI. Raised the limit for a short time, tried 12 cases on the live app (all handled correctly), then put it back to 2.

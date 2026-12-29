@@ -46,8 +46,9 @@ Built to feel like a high-end Italian architectural studio rather than a generic
 
 1. The browser shrinks your photo to 510 pixels on its longest side. The original never leaves your device.
 2. A small Cloudflare Worker checks the photo and the free limits.
-3. The Worker asks FLUX.2 klein 4B, an image model on Cloudflare Workers AI, for the redesign.
-4. The browser shows the result in the slider. The app doesn't store photos or results.
+3. A chat model checks that the photo shows a house or garden and that the text describes a garden. Anything else is refused.
+4. The Worker asks FLUX.2 klein 4B, an image model on Cloudflare Workers AI, for the redesign.
+5. The browser shows the result in the slider. The app doesn't store photos or results.
 
 More detail: [how it works](docs/how-it-works.md), [why this AI model](docs/ai-choices.md), [Dubai facts and sources](docs/dubai-facts.md), [test results](docs/test-results.md), [security check](docs/security.md), [build log](docs/build-log.md).
 
@@ -93,7 +94,7 @@ The daily limits are in `cloudflare.config.ts`:
 - `IMAGES_PER_DAY` (50): designs per day for everyone together.
 - `QUESTIONS_PER_VISITOR` (10) and `QUESTIONS_PER_DAY` (80): the same for buying questions.
 
-Cloudflare's free plan gives 10,000 "neurons" (its AI usage unit) a day. Going by the price list, an image uses up to 126 and a question about 35, so a full day stays near 9,100. We haven't measured real usage yet. If the allowance runs out, requests fail until it resets at 00:00 UTC. On the free plan nothing is charged.
+Cloudflare's free plan gives 10,000 "neurons" (its AI usage unit) a day. Going by the price list, an image uses up to 126, the check before it under 10 and a question about 35, so a full day should stay near 9,600. We haven't measured real usage yet. If the allowance runs out, requests fail until it resets at 00:00 UTC. On the free plan nothing is charged.
 
 ## Development
 

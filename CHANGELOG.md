@@ -29,6 +29,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Security
 
 - The server refuses calls from other websites and very large requests, and counts limits per IPv6 network.
+- Photos and descriptions are checked before the image AI runs.
 - Added a content security policy and updated the build tools. See `docs/security.md`.
 
 ### Removed

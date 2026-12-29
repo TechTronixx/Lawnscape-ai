@@ -11,9 +11,9 @@ export default defineConfig({
     },
     env: {
       // The free plan gives 10,000 "neurons" a day. By the price list an image
-      // uses up to 126 and a question about 35, so a full day
-      // stays near 9,500 with the photo check, which should add under 10 an image.
-      IMAGES_PER_VISITOR: bindings.json(24),
+      // uses up to 126, its photo check under 10 and a question about 35, so a full
+      // day should stay near 9,600.
+      IMAGES_PER_VISITOR: bindings.json(2),
       IMAGES_PER_DAY: bindings.json(50),
       QUESTIONS_PER_VISITOR: bindings.json(10),
       QUESTIONS_PER_DAY: bindings.json(80),

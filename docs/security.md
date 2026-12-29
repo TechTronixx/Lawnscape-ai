@@ -18,10 +18,11 @@
 | A request could hide its size and send a very large body | Reading stops at the limit |
 | A request that made the AI return nothing wasn't counted, so it could be repeated | It now counts |
 | The browser had no rules about what the page may load | Added a content security policy and related headers in `public/_headers` |
+| People could send any photo or text to the image AI | A chat model checks both first, and only a clear yes goes through |
 | 62 known warnings in the build tools, none in the code visitors receive | Updated the packages. 5 remain, all in the code checker used by developers |
 
 ## What still applies
 
 - Anyone with many internet connections can use up the free designs for the day. On Cloudflare's free plan the AI then stops until the next day, and there is no bill.
-- The app doesn't check what people upload or type for the image AI. Only that person sees the result, and it isn't stored by the app.
+- The photo and text check is done by an AI, so it can make mistakes in both directions. Only that person sees the result, and the app doesn't store it.
 - Fonts, icons and some photos load from other companies, which can see a visitor's IP address.

@@ -82,7 +82,7 @@ const PROGRESS_SECTIONS = [
 const STATS = [
   { value: 10, suffix: "", label: "Homes Tested", tooltip: "Two garden styles each" },
   { value: 8, suffix: "/10", label: "Kept the Same House", tooltip: "In both styles, checked by eye" },
-  { value: 7, suffix: "s", label: "Longest Wait per Image", tooltip: "Rounded up from 6.3 seconds" },
+  { value: 8, suffix: "s", label: "Longest Wait per Image", tooltip: "Rounded up from 7.5 seconds" },
 ] as const;
 
 const DubaiGuide = lazy(() =>
