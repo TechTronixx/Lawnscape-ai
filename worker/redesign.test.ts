@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Env } from "./env";
-import { release, reserve, visitorId, type CounterStore } from "./quota";
+import { release, reserve, visitorId, type CounterStore, type Kind } from "./quota";
 import { buildPrompt, redesign } from "./redesign";
 
 const mapStore = (): CounterStore => {
@@ -15,8 +15,8 @@ beforeEach(() => {
   run.mockReset().mockResolvedValue({ image: "aW1hZ2U=" });
   const store = mapStore();
   const quota = {
-    reserve: async (v: string) => reserve(store, v, 2, 3),
-    release: async (v: string) => release(store, v),
+    reserve: async (kind: Kind, v: string) => reserve(store, kind, v, 2, 3),
+    release: async (kind: Kind, v: string) => release(store, kind, v),
   };
   env = {
     AI: { run },

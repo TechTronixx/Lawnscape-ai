@@ -10,9 +10,12 @@ export default defineConfig({
       runWorkerFirst: ["/api/*"],
     },
     env: {
-      // Each image uses roughly 110 of the 10,000 free "neurons" a day.
+      // The free plan gives 10,000 "neurons" a day. By the price list an image
+      // uses up to 126 and a question about 35, so a full day stays near 9,100.
       IMAGES_PER_VISITOR: bindings.json(2),
-      IMAGES_PER_DAY: bindings.json(60),
+      IMAGES_PER_DAY: bindings.json(50),
+      QUESTIONS_PER_VISITOR: bindings.json(10),
+      QUESTIONS_PER_DAY: bindings.json(80),
       QUOTA: bindings.durableObject({
         worker: "lawnscape-ai",
         exportName: "DailyQuota",

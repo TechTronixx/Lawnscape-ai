@@ -8,27 +8,32 @@ export interface CounterStore {
   put(key: string, value: number): void;
 }
 
-const TOTAL = "total";
+/** Images and questions are counted separately. */
+export type Kind = "image" | "question";
 
-/** Counts one image against the visitor and the whole site, unless either is full. */
+const keys = (kind: Kind, visitor: string) => [`${kind}:${visitor}`, `${kind}:total`] as const;
+
+/** Counts one use against the visitor and the whole site, unless either is full. */
 export function reserve(
   store: CounterStore,
+  kind: Kind,
   visitor: string,
   perVisitor: number,
   perDay: number
 ): QuotaResult {
-  const used = store.get(visitor) ?? 0;
-  const total = store.get(TOTAL) ?? 0;
+  const [mine, everyone] = keys(kind, visitor);
+  const used = store.get(mine) ?? 0;
+  const total = store.get(everyone) ?? 0;
   if (used >= perVisitor) return "visitor-limit";
   if (total >= perDay) return "daily-limit";
-  store.put(visitor, used + 1);
-  store.put(TOTAL, total + 1);
+  store.put(mine, used + 1);
+  store.put(everyone, total + 1);
   return "ok";
 }
 
-/** Gives the image back when generation failed. */
-export function release(store: CounterStore, visitor: string): void {
-  for (const key of [visitor, TOTAL]) {
+/** Gives the use back when the AI failed. */
+export function release(store: CounterStore, kind: Kind, visitor: string): void {
+  for (const key of keys(kind, visitor)) {
     store.put(key, Math.max(0, (store.get(key) ?? 0) - 1));
   }
 }

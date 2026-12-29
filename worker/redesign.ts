@@ -53,7 +53,7 @@ export async function redesign(request: Request, env: Env): Promise<Response> {
   const day = utcDay();
   const visitor = await visitorId(request.headers.get("CF-Connecting-IP") ?? "local", day);
   const quota = quotaFor(env, day);
-  const allowed = await quota.reserve(visitor);
+  const allowed = await quota.reserve("image", visitor);
   if (allowed === "visitor-limit") {
     return fail(429, `You've used today's ${env.IMAGES_PER_VISITOR} free designs. Come back tomorrow.`);
   }
@@ -82,7 +82,7 @@ export async function redesign(request: Request, env: Env): Promise<Response> {
     return Response.json({ image: result.image });
   } catch (error) {
     console.error("Redesign failed:", error);
-    await quota.release(visitor);
+    await quota.release("image", visitor);
     return fail(502, "The AI couldn't redesign this photo. Try again in a minute.");
   }
 }

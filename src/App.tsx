@@ -1,6 +1,6 @@
 import { useState, lazy, Suspense } from "react";
 import { Shell } from "./components/layout/Shell";
-import { Navigation } from "./components/layout/Navigation";
+import { Navigation, type View } from "./components/layout/Navigation";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import { SmoothScroll } from "./components/ui/SmoothScroll";
 import { TextReveal } from "./components/ui/TextReveal";
@@ -62,6 +62,7 @@ const FEATURES = [
   "Keeps your house, changes the garden",
   "Six garden styles, or describe your own",
   "Before and after comparison",
+  "Dubai buying guide with official sources",
   "Free to use, no sign-up",
 ] as const;
 
@@ -84,6 +85,10 @@ const STATS = [
   { value: 4, suffix: "s", label: "Longest Wait per Image", tooltip: "Rounded up from 3.7 seconds" },
 ] as const;
 
+const DubaiGuide = lazy(() =>
+  import("./components/sections/DubaiGuide").then((m) => ({ default: m.DubaiGuide }))
+);
+
 // Loading fallback component
 const LoadingSpinner = () => (
   <div className="flex items-center justify-center h-64">
@@ -92,7 +97,7 @@ const LoadingSpinner = () => (
 );
 
 function App() {
-  const [view, setView] = useState<"home" | "generator" | "demo">(() => {
+  const [view, setView] = useState<View>(() => {
     const hash = typeof window !== "undefined" ? window.location.hash : "";
     if (
       hash === "#demo" ||
@@ -102,13 +107,13 @@ function App() {
     ) {
       return "demo";
     }
-    return "home";
+    return hash === "#dubai-guide" ? "guide" : "home";
   });
 
   // Carries the chosen style card into the generator
   const [startingPrompt, setStartingPrompt] = useState("");
 
-  const navigate = (next: "home" | "generator" | "demo") => {
+  const navigate = (next: View) => {
     setStartingPrompt("");
     setView(next);
   };
@@ -445,6 +450,19 @@ function App() {
               >
                 <Suspense fallback={<LoadingSpinner />}>
                   <Generator initialPrompt={startingPrompt} />
+                </Suspense>
+              </motion.div>
+            )}
+            {view === "guide" && (
+              <motion.div
+                key="guide"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="flex-1 w-full pt-16 px-6 pb-12"
+              >
+                <Suspense fallback={<LoadingSpinner />}>
+                  <DubaiGuide />
                 </Suspense>
               </motion.div>
             )}

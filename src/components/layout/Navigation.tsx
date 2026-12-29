@@ -2,7 +2,7 @@ import { useState, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Icon } from "@iconify/react";
 
-type View = "home" | "generator" | "demo";
+export type View = "home" | "generator" | "guide" | "demo";
 
 // Hoist link structure outside component to prevent recreation
 const createLinks = (handleNav: (target: string, view: View) => void) => [
@@ -15,6 +15,11 @@ const createLinks = (handleNav: (target: string, view: View) => void) => [
     name: "Features",
     href: "#services",
     action: () => handleNav("#services", "home"),
+  },
+  {
+    name: "Dubai Guide",
+    href: "#dubai-guide",
+    action: () => handleNav("#dubai-guide", "guide"),
   },
   {
     name: "Widgets Demo",

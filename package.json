@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:questions": "node scripts/test-questions.mjs",
     "deploy": "tsc -b && vite build && cf deploy --prebuilt"
   },
   "dependencies": {

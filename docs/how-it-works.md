@@ -17,7 +17,11 @@ show in slider     <-------  pass the image back    <---   new image
 | `src/views/Generator.tsx` | The upload, describe, wait and result screens |
 | `worker/index.ts` | Entry point of the server, and the object that stores the counts |
 | `worker/redesign.ts` | Checks the request, writes the prompt, calls the AI |
-| `worker/quota.ts` | Counts designs per visitor and per day |
+| `worker/ask.ts` | Answers buying questions and checks the AI's wording |
+| `worker/facts.ts` | The 17 facts the guide may use, with their sources |
+| `worker/quota.ts` | Counts designs and questions per visitor and per day |
+| `src/lib/costs.ts` | Works out the upfront costs |
+| `src/components/sections/` | `DubaiGuide.tsx` (questions and costs) and `Brief.tsx` (the printable page) |
 | `cloudflare.config.ts` | Cloudflare settings, including the limits |
 
 ## Why there is a server
@@ -29,6 +33,15 @@ Version 1 called the AI company straight from the browser, so its token was visi
 Each day has its own counter, stored in a Durable Object (a small database that handles one request at a time, so two people can't take the last free design together). Visitors are counted by a hash of their IP address that changes every day. If the AI fails, the design is given back.
 
 People behind the same office or mobile network can share an IP address, so they may share the 2 free designs.
+
+## How the buying guide avoids making things up
+
+1. The AI gets all 17 facts with every question, and is told to use nothing else. The list is short, so there is no search step or database.
+2. It must tag each statement with the fact it came from. An answer with no valid tag is thrown away, and the visitor sees "I don't have a checked source for that".
+3. The server compares every number in the answer with the tagged facts and the question. If a number doesn't match, the visitor sees our own notes word for word instead.
+4. Costs are never left to the AI. `src/lib/costs.ts` calculates them.
+
+This catches made-up sources and numbers. It can't catch every wrong sentence, which is why each answer links to its source.
 
 ## Why the photo is shrunk
 

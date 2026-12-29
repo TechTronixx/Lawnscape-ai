@@ -8,6 +8,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- A Dubai buying guide that answers from 17 checked facts and links to the official source.
+- An upfront cost calculator and a one-page brief to print or save as PDF.
 - A Cloudflare Worker that makes the images, with free daily limits per visitor and for the whole site.
 - Real before and after examples from the photo test.
 - "Try again" on the result page. Style cards and the quiz now fill in the description.

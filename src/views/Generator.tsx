@@ -4,6 +4,7 @@ import { UploadZone } from "../components/ui/UploadZone";
 import { PromptInput } from "../components/ui/PromptInput";
 import { ComparisonSlider } from "../components/ui/ComparisonSlider";
 import { ArrowLeft, AlertCircle, Download, RefreshCw } from "lucide-react";
+import { DubaiGuide } from "../components/sections/DubaiGuide";
 import { redesignGarden } from "../lib/redesign";
 
 type Step = "upload" | "prompt" | "generating" | "result";
@@ -28,6 +29,8 @@ export const Generator = ({ initialPrompt = "" }: GeneratorProps) => {
   const [generatedImage, setGeneratedImage] = useState<string | null>(null);
   const [prompt, setPrompt] = useState(initialPrompt);
   const [error, setError] = useState<string | null>(null);
+  // The description behind the image on screen, which may differ from the text box
+  const [designedStyle, setDesignedStyle] = useState("");
   const [isGenerating, setIsGenerating] = useState(false);
   const abortControllerRef = useRef<AbortController | null>(null);
 
@@ -71,6 +74,7 @@ export const Generator = ({ initialPrompt = "" }: GeneratorProps) => {
 
     if (result.success) {
       setGeneratedImage(result.imageUrl);
+      setDesignedStyle(prompt.trim());
       setStep("result");
     } else {
       setError(result.error);
@@ -105,7 +109,7 @@ export const Generator = ({ initialPrompt = "" }: GeneratorProps) => {
 
   return (
     <div className="min-h-screen w-full bg-[#F4F4F0] pt-24 pb-12 px-6">
-      <div className="max-w-[1800px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 h-[calc(100vh-8rem)]">
+      <div className="max-w-[1800px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:h-[calc(100vh-8rem)]">
         {/* LEFT COLUMN: VISUALIZER */}
         <div className="lg:col-span-8 flex flex-col gap-6 h-full">
           {/* Navigation: Return to Upload */}
@@ -123,7 +127,7 @@ export const Generator = ({ initialPrompt = "" }: GeneratorProps) => {
           )}
 
           {/* Main Canvas */}
-          <div className="flex-1 bg-white border border-black/5 rounded-3xl shadow-sm overflow-hidden relative group">
+          <div className="flex-1 min-h-[60vh] lg:min-h-0 bg-white border border-black/5 rounded-3xl shadow-sm overflow-hidden relative group">
             {step === "upload" ? (
               <div className="absolute inset-0 flex items-center justify-center p-12">
                 <div className="max-w-xl w-full">
@@ -274,6 +278,15 @@ export const Generator = ({ initialPrompt = "" }: GeneratorProps) => {
                 </>
               )}
 
+              {step === "result" && (
+                <a
+                  href="#dubai-guide"
+                  className="inline-block bg-primary text-white px-6 py-3 rounded-full font-display hover:bg-[#3A4A38] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                >
+                  Next: Ask About Buying
+                </a>
+              )}
+
               {/* Error Message */}
               {error && (
                 <div
@@ -288,6 +301,12 @@ export const Generator = ({ initialPrompt = "" }: GeneratorProps) => {
           </div>
         </div>
       </div>
+
+      {step === "result" && originalImage && generatedImage && (
+        <DubaiGuide
+          design={{ before: originalImage, after: generatedImage, style: designedStyle }}
+        />
+      )}
     </div>
   );
 };

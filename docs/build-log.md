@@ -25,4 +25,11 @@ What was done, in order.
 16. Cloudflare's tools had changed their settings file, so moved the settings to `cloudflare.config.ts`.
 17. Checked the tests, lint and build, and tried the app in a browser with a stand-in for the AI. The real AI hasn't been called through the new server yet.
 18. Wrote the README, the how-it-works page, the AI choice page and the test results page.
-19. Saved everything as one commit on the branch. Next: put it on GitHub, then build the Dubai buying questions.
+19. Saved everything as one commit, forked the repo to `qarnov`, and pushed the branch there.
+20. Read the official pages for Dubai buying rules and wrote 17 facts with links. Left out figures from the old demo that had no official source, such as rental yields.
+21. Found that official golden visa pages disagree on 5 or 10 years and on loans, so the guide says so.
+22. Built the question box. It only answers from the 17 facts and rejects made-up sources and numbers.
+23. Built the cost calculator and the one-page brief. 28 tests pass.
+24. Lowered the daily image limit from 60 to 50 to leave room for questions.
+25. Tried the full flow in a browser on desktop and phone sizes, with a stand-in for the AI. The brief prints on one page.
+26. Wrote the 20-question test. It still has to be run on the real AI.
