@@ -38,3 +38,4 @@ What was done, in order.
 29. Turned on the free public address under **Domains** in the Worker's settings.
 30. Ran 20 questions on the live app: 20 passed. Made 8 garden designs: the house stayed the same in all 8.
 31. Put the visitor limits back to 2 designs and 10 questions a day.
+32. Checked the app with the guidance in Cloudflare's security-audit skill, fixed 5 weak spots and updated the build tools. Details are in `docs/security.md`.

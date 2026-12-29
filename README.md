@@ -49,7 +49,7 @@ Built to feel like a high-end Italian architectural studio rather than a generic
 3. The Worker asks FLUX.2 klein 4B, an image model on Cloudflare Workers AI, for the redesign.
 4. The browser shows the result in the slider. The app doesn't store photos or results.
 
-More detail: [how it works](docs/how-it-works.md), [why this AI model](docs/ai-choices.md), [Dubai facts and sources](docs/dubai-facts.md), [test results](docs/test-results.md), [build log](docs/build-log.md).
+More detail: [how it works](docs/how-it-works.md), [why this AI model](docs/ai-choices.md), [Dubai facts and sources](docs/dubai-facts.md), [test results](docs/test-results.md), [security check](docs/security.md), [build log](docs/build-log.md).
 
 ## Set up from scratch
 

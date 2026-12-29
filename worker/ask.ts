@@ -2,10 +2,12 @@ import type { Answer, Turn } from "./api";
 import type { Env } from "./env";
 import { FACTS } from "./facts";
 import { quotaFor, utcDay, visitorId } from "./quota";
+import { readBody } from "./request";
 
 const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const MAX_QUESTION = 300;
 const MAX_TURNS = 3;
+const MAX_BODY_BYTES = 50_000;
 const MAX_ANSWER_TOKENS = 500;
 const NOT_COVERED = "NOT_COVERED";
 
@@ -66,6 +68,8 @@ export function checkReply(reply: string, question: string): Answer {
   return { answer, sources, status: "covered" };
 }
 
+const FAILED = "The guide couldn't answer just now. Try again in a minute.";
+
 const fail = (status: number, error: string) => Response.json({ error }, { status });
 
 function readTurns(value: unknown): Turn[] {
@@ -81,9 +85,12 @@ function readTurns(value: unknown): Turn[] {
 
 /** POST /api/ask: answers a question about buying in Dubai from the checked facts. */
 export async function ask(request: Request, env: Env): Promise<Response> {
+  const raw = await readBody(request, MAX_BODY_BYTES);
+  if (!raw) return fail(413, "That question is too large.");
+
   let body: { question?: unknown; history?: unknown } | null;
   try {
-    body = await request.json();
+    body = JSON.parse(await raw.text());
   } catch {
     return fail(400, "Send the question as JSON.");
   }
@@ -105,12 +112,13 @@ export async function ask(request: Request, env: Env): Promise<Response> {
     return fail(429, "Today's free questions are all used up. Come back tomorrow.");
   }
 
+  let result: { choices?: { message?: { content?: string | null } }[] };
   try {
     const history = readTurns(body?.history).flatMap((turn) => [
       { role: "user" as const, content: turn.question },
       { role: "assistant" as const, content: turn.answer },
     ]);
-    const result = (await env.AI.run(MODEL, {
+    result = (await env.AI.run(MODEL, {
       messages: [
         { role: "system", content: SYSTEM },
         ...history,
@@ -119,14 +127,14 @@ export async function ask(request: Request, env: Env): Promise<Response> {
       max_completion_tokens: MAX_ANSWER_TOKENS,
       temperature: 0.2,
       chat_template_kwargs: { enable_thinking: false },
-    })) as { choices?: { message?: { content?: string | null } }[] };
-
-    const reply = result.choices?.[0]?.message?.content;
-    if (!reply) throw new Error("The model returned no answer");
-    return Response.json(checkReply(reply, question));
+    })) as typeof result;
   } catch (error) {
     console.error("Question failed:", error);
     await quota.release("question", visitor);
-    return fail(502, "The guide couldn't answer just now. Try again in a minute.");
+    return fail(502, FAILED);
   }
+
+  // The AI ran, so this still counts. Otherwise empty replies could be repeated without limit.
+  const reply = result.choices?.[0]?.message?.content;
+  return reply ? Response.json(checkReply(reply, question)) : fail(502, FAILED);
 }

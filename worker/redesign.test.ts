@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Env } from "./env";
-import { release, reserve, visitorId, type CounterStore, type Kind } from "./quota";
+import { networkOf, release, reserve, visitorId, type CounterStore, type Kind } from "./quota";
 import { buildPrompt, redesign } from "./redesign";
 
 const mapStore = (): CounterStore => {
@@ -86,6 +86,20 @@ describe("POST /api/redesign", () => {
     run.mockRejectedValue(new Error("busy"));
     for (let i = 0; i < 4; i++) expect((await send()).status).toBe(502);
   });
+});
+
+it("counts empty results, because the AI did run", async () => {
+  run.mockResolvedValue({});
+  expect((await send()).status).toBe(502);
+  expect((await send()).status).toBe(502);
+  expect((await send()).status).toBe(429);
+});
+
+it("treats one home's IPv6 addresses as one visitor", () => {
+  expect(networkOf("2001:db8:1:2:aaaa::1")).toBe(networkOf("2001:0DB8:1:2:3:4:5:6"));
+  expect(networkOf("2001:db8::1")).toBe("2001:db8:0:0");
+  expect(networkOf("2001:db8:1:3::1")).not.toBe(networkOf("2001:db8:1:2::1"));
+  expect(networkOf("1.1.1.1")).toBe("1.1.1.1");
 });
 
 it("doesn't store the visitor's IP address", async () => {

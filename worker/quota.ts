@@ -43,9 +43,23 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 /** The UTC day, because Cloudflare's free AI allowance resets at 00:00 UTC. */
 export const utcDay = (now = Date.now()) => new Date(now).toISOString().slice(0, 10);
 
+/**
+ * One home gets a whole block of IPv6 addresses (a /64), so count the block.
+ * Counting single addresses would let one person get new limits again and again.
+ */
+export function networkOf(ip: string): string {
+  if (!ip.includes(":") || ip.includes(".")) return ip;
+  const [start, end] = ip.toLowerCase().split("::");
+  const left = start ? start.split(":") : [];
+  const right = end ? end.split(":") : [];
+  const zeros = Array<string>(Math.max(0, 8 - left.length - right.length)).fill("0");
+  const groups = end === undefined ? left : [...left, ...zeros, ...right];
+  return groups.slice(0, 4).map((group) => parseInt(group, 16).toString(16)).join(":");
+}
+
 /** A hash that changes every day, so the counter doesn't store plain IP addresses. */
 export async function visitorId(ip: string, day: string): Promise<string> {
-  const bytes = new TextEncoder().encode(`${day}:${ip}`);
+  const bytes = new TextEncoder().encode(`${day}:${networkOf(ip)}`);
   const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
   return Array.from(hash.slice(0, 12), (b) => b.toString(16).padStart(2, "0")).join("");
 }

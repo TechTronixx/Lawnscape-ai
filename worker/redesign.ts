@@ -1,9 +1,12 @@
 import type { Env } from "./env";
 import { quotaFor, utcDay, visitorId } from "./quota";
+import { readBody } from "./request";
 
 const MODEL = "@cf/black-forest-labs/flux-2-klein-4b";
 const MAX_PROMPT = 500;
 const MAX_PHOTO_BYTES = 2 * 1024 * 1024;
+
+const FAILED = "The AI couldn't redesign this photo. Try again in a minute.";
 
 const fail = (status: number, error: string) => Response.json({ error }, { status });
 
@@ -24,13 +27,14 @@ export function buildPrompt(style: string): string {
 
 /** POST /api/redesign: takes a small photo and a style, returns the redesigned photo. */
 export async function redesign(request: Request, env: Env): Promise<Response> {
-  if (Number(request.headers.get("Content-Length") ?? 0) > MAX_PHOTO_BYTES + 10_000) {
-    return fail(413, "That photo is too large.");
-  }
+  const body = await readBody(request, MAX_PHOTO_BYTES + 10_000);
+  if (!body) return fail(413, "That photo is too large.");
 
   let form: FormData;
   try {
-    form = await request.formData();
+    form = await new Response(body, {
+      headers: { "Content-Type": request.headers.get("Content-Type") ?? "" },
+    }).formData();
   } catch {
     return fail(400, "Send the photo and style as form data.");
   }
@@ -61,6 +65,7 @@ export async function redesign(request: Request, env: Env): Promise<Response> {
     return fail(429, "Today's free designs are all used up. Come back tomorrow.");
   }
 
+  let result: { image?: string };
   try {
     const input = new FormData();
     input.append("input_image_0", photo, "photo");
@@ -70,19 +75,20 @@ export async function redesign(request: Request, env: Env): Promise<Response> {
     // Wrapping the form in a Response gives the encoded body and its boundary.
     const encoded = new Response(input);
 
-    const result = (await env.AI.run(MODEL, {
+    result = (await env.AI.run(MODEL, {
       multipart: {
         body: encoded.body!,
         contentType: encoded.headers.get("Content-Type")!,
       },
     })) as { image?: string };
-    if (!result.image) throw new Error("The model returned no image");
-
-    // Sent as is and decoded in the browser, to stay inside the free plan's CPU limit.
-    return Response.json({ image: result.image });
   } catch (error) {
     console.error("Redesign failed:", error);
     await quota.release("image", visitor);
-    return fail(502, "The AI couldn't redesign this photo. Try again in a minute.");
+    return fail(502, FAILED);
   }
+
+  // The AI ran, so this still counts. Otherwise empty results could be repeated without limit.
+  if (!result.image) return fail(502, FAILED);
+  // Sent as is and decoded in the browser, to stay inside the free plan's CPU limit.
+  return Response.json({ image: result.image });
 }

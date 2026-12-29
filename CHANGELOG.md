@@ -26,6 +26,11 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The before photo no longer shifts while the slider moves, and the Before and After labels match their sides.
 - Choosing a style card now carries that style into the generator.
 
+### Security
+
+- The server refuses calls from other websites and very large requests, and counts limits per IPv6 network.
+- Added a content security policy and updated the build tools. See `docs/security.md`.
+
 ### Removed
 
 - Made-up project names, usage numbers and a testimonial, plus filler text and broken or unrelated images.

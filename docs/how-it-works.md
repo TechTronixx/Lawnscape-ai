@@ -20,6 +20,8 @@ show in slider     <-------  pass the image back    <---   new image
 | `worker/ask.ts` | Answers buying questions and checks the AI's wording |
 | `worker/facts.ts` | The 17 facts the guide may use, with their sources |
 | `worker/quota.ts` | Counts designs and questions per visitor and per day |
+| `worker/request.ts` | Refuses calls from other websites and very large requests |
+| `public/_headers` | Tells the browser what the page may load |
 | `src/lib/costs.ts` | Works out the upfront costs |
 | `src/components/sections/` | `DubaiGuide.tsx` (questions and costs) and `Brief.tsx` (the printable page) |
 | `cloudflare.config.ts` | Cloudflare settings, including the limits |
@@ -30,7 +32,7 @@ Version 1 called the AI company straight from the browser, so its token was visi
 
 ## Free limits
 
-Each day has its own counter, stored in a Durable Object (a small database that handles one request at a time, so two people can't take the last free design together). Visitors are counted by a hash of their IP address that changes every day. If the AI fails, the design is given back.
+Each day has its own counter, stored in a Durable Object (a small database that handles one request at a time, so two people can't take the last free design together). Visitors are counted by a hash of their IP address that changes every day. If the call to the AI fails, the design is given back.
 
 People behind the same office or mobile network can share an IP address, so they may share the 2 free designs.
 

@@ -3,6 +3,7 @@ import type { Env } from "./env";
 import { ask } from "./ask";
 import { cleanupTime, release, reserve, sqlStore, type CounterStore, type Kind } from "./quota";
 import { redesign } from "./redesign";
+import { isCrossSite } from "./request";
 
 /** Counts the images and questions of one day. A Durable Object handles one request at a time, so counts stay exact. */
 export class DailyQuota extends DurableObject<Env> {
@@ -45,6 +46,9 @@ export default {
     if (!handler) return Response.json({ error: "Not found." }, { status: 404 });
     if (request.method !== "POST") {
       return Response.json({ error: "Use POST." }, { status: 405, headers: { Allow: "POST" } });
+    }
+    if (isCrossSite(request)) {
+      return Response.json({ error: "Use the site to do this." }, { status: 403 });
     }
     return handler(request, env);
   },
