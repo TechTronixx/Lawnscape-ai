@@ -33,3 +33,5 @@ What was done, in order.
 24. Lowered the daily image limit from 60 to 50 to leave room for questions.
 25. Tried the full flow in a browser on desktop and phone sizes, with a stand-in for the AI. The brief prints on one page.
 26. Wrote the 20-question test. It still has to be run on the real AI.
+27. Linked the GitHub copy to Cloudflare: **Workers & Pages > Create > Connect GitHub**, gave access to this repo only, build command `bun run build`, deploy command `bunx cf deploy --prebuilt`, then set the production branch to `feature/dubai-villa-advisor`.
+28. Raised the per-visitor limits for a short time to run the real AI tests.
