@@ -7,7 +7,7 @@ type LandscapeStyle = {
   name: string;
   description: string;
   vibe: string;
-  image?: string;
+  image: string;
   keywords: string[];
 };
 
@@ -27,6 +27,7 @@ const STYLES: LandscapeStyle[] = [
     description: "Minimalist serenity with gravel gardens, bamboo, and water features.",
     vibe: "Peaceful, Balanced, Minimal",
     keywords: ["Bamboo", "Gravel", "Bonsai", "Water Feature"],
+    image: "/results/red-brick-zen.webp",
   },
   {
     id: "modern",
@@ -150,18 +151,12 @@ export function LandscapeStyleCards({ onStyleSelect }: LandscapeStyleCardsProps)
               >
                 {/* Image Container */}
                 <div className="relative h-64 overflow-hidden bg-zinc-100">
-                  {style.image ? (
-                    <img
-                      src={style.image}
-                      alt={`${style.name} landscape style example`}
-                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <p className="flex h-full items-center justify-center text-sm font-mono text-zinc-500">
-                      Example coming soon
-                    </p>
-                  )}
+                  <img
+                    src={style.image}
+                    alt={`${style.name} landscape style example`}
+                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    loading="lazy"
+                  />
 
                   {/* Gradient Overlay - Using brand colors */}
                   <div

@@ -21,6 +21,8 @@ It runs on Cloudflare's free plan, so it costs nothing to host or use, and the A
 
 ## Demo
 
+**Try it: https://lawnscape-ai.afaaqir.workers.dev**
+
 A recorded walkthrough of version 1 is available as a [demo video](https://github.com/user-attachments/assets/2b416e44-cb42-4241-824c-b0002dcc42a8).
 
 ![Page preview](https://github.com/TechTronixx/Lawnscape-ai/blob/main/lawnscape-ss.png?raw=true)

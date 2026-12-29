@@ -102,6 +102,7 @@ const STYLE_RESULTS: Record<string, StyleResult> = {
     characteristics: ["Peaceful atmosphere", "Symbolic design", "Natural balance", "Meditative spaces"],
     plants: ["Bamboo", "Japanese maple", "Moss", "Bonsai"],
     materials: ["Raked gravel", "River stones", "Bamboo fencing", "Stone lanterns"],
+    image: "/results/red-brick-zen.webp",
     prompt: "Japanese zen garden with raked gravel patterns, bamboo grove, stone lanterns, moss garden, and tranquil water feature",
   },
   cottage_garden: {

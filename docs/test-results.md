@@ -21,9 +21,27 @@ Each image took 1.6 to 3.7 seconds, including upload. Daily quota use wasn't mea
 
 ## What changed after the test
 
-- The prompt now also asks the model to keep pools, driveways, stairs and railings. This newer prompt hasn't been tested on the photos yet.
+- The prompt now also asks the model to keep pools, driveways, stairs and railings.
 - "Try again" was added, since one bad result doesn't mean the photo can't work.
 - Results are labelled as an AI concept, not a building plan.
+
+## Second test, on the live app
+
+29 December 2026. 8 designs from 4 of the photos, using the newer prompt.
+
+- The house stayed the same in all 8, judged by eye.
+- Tropical styles still hide part of the pool, though some of it now shows.
+- We tried adding "if there is a pool, keep it in full view". It painted a pool into a photo that had none, so we left it out.
+- The two photos that failed the first test (07 and 09) weren't tried again.
+- Four timed designs took 4 to 6.3 seconds each.
+
+## Buying guide: 20 questions
+
+29 December 2026, on the live app with the real AI. **20 of 20 passed**: 16 answers used the right source, and 4 questions it shouldn't answer were refused (best area, when to buy, today's interest rate, a poem). All 20 answers were also read against the facts, and no wrong statements were found.
+
+For one question the server blocked the AI's wording because it contained a number that wasn't in the facts, and showed our own notes instead. Answers took 0.4 to 4.6 seconds.
+
+This was one run, and the AI's wording changes each time. To repeat it, use `bun run test:questions`.
 
 ## Photo credits
 

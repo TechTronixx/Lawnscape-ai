@@ -35,3 +35,6 @@ What was done, in order.
 26. Wrote the 20-question test. It still has to be run on the real AI.
 27. Linked the GitHub copy to Cloudflare: **Workers & Pages > Create > Connect GitHub**, gave access to this repo only, build command `bun run build`, deploy command `bunx cf deploy --prebuilt`, then set the production branch to `feature/dubai-villa-advisor`.
 28. Raised the per-visitor limits for a short time to run the real AI tests.
+29. Turned on the free public address under **Domains** in the Worker's settings.
+30. Ran 20 questions on the live app: 20 passed. Made 8 garden designs: the house stayed the same in all 8.
+31. Put the visitor limits back to 2 designs and 10 questions a day.
