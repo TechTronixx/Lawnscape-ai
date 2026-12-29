@@ -15,7 +15,7 @@ export const UploadZone = ({ onImageSelected }: UploadZoneProps) => {
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
-    accept: { "image/*": [] },
+    accept: { "image/jpeg": [], "image/png": [], "image/webp": [] },
     maxFiles: 1,
   });
 

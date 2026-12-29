@@ -1,0 +1,42 @@
+# Build log
+
+What was done, in order.
+
+**25 December 2026**
+
+1. Read the code of Lawnscape AI and the Dubai demo. Lawnscape's build passes; its lint check has 1 error, in `TypewriterText.tsx`.
+2. Compared free AI options. Chose Cloudflare Workers AI, because the Krea API needs a paid balance and Gemini has no free image model.
+3. Wrote the merge plan and chose one Dubai villa flow over separate tabs.
+4. Signed in to Cloudflare and opened the Workers AI token form.
+5. Picked 10 test photos on Wikimedia Commons and downloaded 2. Wikimedia refused most of the other downloads because its policy asks automated tools for a contact.
+6. Created the Cloudflare token and used it for the test only. The real app gets a new one.
+7. Wrote a small Python script and redesigned the first 2 photos.
+8. Wikimedia kept refusing the other downloads, so picked 8 free Unsplash photos instead.
+9. Redesigned all 10 photos in 2 styles, 20 images in total. 8 of 10 passed, and the bar was 7. Chose FLUX.2 klein 4B.
+
+**29 December 2026**
+
+10. The friend agreed to the plan. Started a branch called `feature/dubai-villa-advisor`.
+11. Built a small Cloudflare server that makes the images, so no secret key is in the browser. Removed Krea.
+12. Added free limits: 2 designs per visitor and 60 per day for the site. Wrote 9 tests for the server.
+13. Connected the upload page to the new server and added "Try again".
+14. Replaced made-up project names, numbers and a testimonial with the real photo test results. Removed filler text and an email form that sent nothing.
+15. Fixed the before and after sliders. One moved the photo while dragging and the other had its labels on the wrong sides.
+16. Cloudflare's tools had changed their settings file, so moved the settings to `cloudflare.config.ts`.
+17. Checked the tests, lint and build, and tried the app in a browser with a stand-in for the AI. The real AI hasn't been called through the new server yet.
+18. Wrote the README, the how-it-works page, the AI choice page and the test results page.
+19. Saved everything as one commit, forked the repo to `qarnov`, and pushed the branch there.
+20. Read the official pages for Dubai buying rules and wrote 17 facts with links. Left out figures from the old demo that had no official source, such as rental yields.
+21. Found that official golden visa pages disagree on 5 or 10 years and on loans, so the guide says so.
+22. Built the question box. It only answers from the 17 facts and rejects made-up sources and numbers.
+23. Built the cost calculator and the one-page brief. 28 tests pass.
+24. Lowered the daily image limit from 60 to 50 to leave room for questions.
+25. Tried the full flow in a browser on desktop and phone sizes, with a stand-in for the AI. The brief prints on one page.
+26. Wrote the 20-question test for the real AI. It was run in step 30.
+27. Linked the GitHub copy to Cloudflare: **Workers & Pages > Create > Connect GitHub**, gave access to this repo only, build command `bun run build`, deploy command `bunx cf deploy --prebuilt`, then set the production branch to `feature/dubai-villa-advisor`.
+28. Raised the per-visitor limits for a short time to run the real AI tests.
+29. Turned on the free public address under **Domains** in the Worker's settings.
+30. Ran 20 questions on the live app: 20 passed. Made 8 garden designs: the house stayed the same in all 8.
+31. Put the visitor limits back to 2 designs and 10 questions a day.
+32. Checked the app with the guidance in Cloudflare's security-audit skill, fixed 5 weak spots and updated the build tools. Details are in `docs/security.md`.
+33. Added a check so only house photos and garden descriptions reach the image AI. Raised the limit for a short time, tried 12 cases on the live app (all handled correctly), then put it back to 2.

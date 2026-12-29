@@ -26,8 +26,8 @@ const STYLES: LandscapeStyle[] = [
     name: "Japanese Zen",
     description: "Minimalist serenity with gravel gardens, bamboo, and water features.",
     vibe: "Peaceful, Balanced, Minimal",
-    image: "https://images.unsplash.com/photo-1602526430704-4fb44d784b8c?q=80&w=800&auto=format&fit=crop",
     keywords: ["Bamboo", "Gravel", "Bonsai", "Water Feature"],
+    image: "/results/red-brick-zen.webp",
   },
   {
     id: "modern",
@@ -50,7 +50,7 @@ const STYLES: LandscapeStyle[] = [
     name: "Tropical Paradise",
     description: "Exotic vibrancy with palms, bold foliage, and colorful blooms.",
     vibe: "Vibrant, Exotic, Lush",
-    image: "https://images.unsplash.com/photo-1519046904884-53103b34b206?q=80&w=800&auto=format&fit=crop",
+    image: "/results/red-brick-tropical.webp",
     keywords: ["Palms", "Tropical Flowers", "Bold Foliage", "Colorful"],
   },
   {
@@ -58,7 +58,7 @@ const STYLES: LandscapeStyle[] = [
     name: "Desert Modern",
     description: "Xeriscaping with native cacti, agave, and warm earth tones.",
     vibe: "Sustainable, Native, Sculptural",
-    image: "https://images.unsplash.com/photo-1509695507497-903c140c43b0?q=80&w=800&auto=format&fit=crop",
+    image: "/results/tudor-desert.webp",
     keywords: ["Cacti", "Agave", "Rock Garden", "Drought-Tolerant"],
   },
 ] as const;

@@ -75,10 +75,10 @@ export const ComparisonSlider = ({
 
       {/* Before image */}
       <div
-        className="absolute inset-0 bg-cover bg-center border-r border-white/50"
+        className="absolute inset-0 bg-cover bg-center"
         style={{
           backgroundImage: `url(${beforeImage})`,
-          width: `${sliderPosition}%`,
+          clipPath: `inset(0 ${100 - sliderPosition}% 0 0)`,
         }}
       />
 
