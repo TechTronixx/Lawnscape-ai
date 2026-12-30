@@ -50,7 +50,7 @@ const STYLES: LandscapeStyle[] = [
     name: "Tropical Paradise",
     description: "Exotic vibrancy with palms, bold foliage, and colorful blooms.",
     vibe: "Vibrant, Exotic, Lush",
-    image: "/results/red-brick-tropical.webp",
+    image: "/results/pergola-tropical.webp",
     keywords: ["Palms", "Tropical Flowers", "Bold Foliage", "Colorful"],
   },
   {
@@ -58,7 +58,7 @@ const STYLES: LandscapeStyle[] = [
     name: "Desert Modern",
     description: "Xeriscaping with native cacti, agave, and warm earth tones.",
     vibe: "Sustainable, Native, Sculptural",
-    image: "/results/tudor-desert.webp",
+    image: "/results/pergola-desert.webp",
     keywords: ["Cacti", "Agave", "Rock Garden", "Drought-Tolerant"],
   },
 ] as const;

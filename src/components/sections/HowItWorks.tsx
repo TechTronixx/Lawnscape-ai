@@ -47,7 +47,7 @@ export function HowItWorks() {
               })}
           className="text-sm sm:text-base text-zinc-600 font-body max-w-xs"
         >
-          Three simple steps from photo to garden.
+          Your garden, in three simple steps from one photo.
         </motion.p>
       </div>
 
@@ -150,8 +150,8 @@ export function HowItWorks() {
             <div className="absolute inset-0 p-4">
               <div className="w-full h-full rounded-xl overflow-hidden relative">
                 <img
-                  src="/results/tudor-tropical.webp"
-                  alt="Tudor house redesigned with a tropical garden"
+                  src="/results/dubai-villas-tropical.webp"
+                  alt="Palm Jumeirah villas redesigned with a tropical garden"
                   width={400}
                   height={300}
                   className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700 motion-reduce:group-hover:scale-100"

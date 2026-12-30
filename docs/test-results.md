@@ -35,13 +35,15 @@ Each image took 1.6 to 3.7 seconds, including upload. Daily quota use wasn't mea
 - The two photos that failed the first test (07 and 09) weren't tried again.
 - Four timed designs took 4 to 6.3 seconds each.
 
-## Buying guide: 20 questions
+## Buying guide: 20 questions (older version)
+
+The buying guide was replaced by the rent check on 30 December. The new version has not been run on the real AI yet.
 
 29 December 2026, on the live app with the real AI. **20 of 20 passed**: 16 answers used the right source, and 4 questions it shouldn't answer were refused (best area, when to buy, today's interest rate, a poem). All 20 answers were also read against the facts, and no wrong statements were found.
 
 For one question the server blocked the AI's wording because it contained a number that wasn't in the facts, and showed our own notes instead. Answers took 0.4 to 4.6 seconds.
 
-This was one run, and the AI's wording changes each time. To repeat it, use `bun run test:questions`.
+This was one run, and the AI's wording changes each time.
 
 ## Photo and text check
 
@@ -63,4 +65,4 @@ This was one run, and the AI's wording changes each time. To repeat it, use `bun
 | 07, 08, 09 | @rstar50 on Unsplash |
 | 10 | @wolfie_website on Unsplash |
 
-The website only shows results made from Unsplash photos.
+The website shows results made from photos 01, 03, 04 and 08. Photo 01 is credited on the page, and its AI versions keep the same licence.

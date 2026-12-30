@@ -183,8 +183,8 @@ export function WidgetsDemo({ onStyleSelect }: WidgetsDemoProps) {
 
           <Suspense fallback={<LoadingSpinner />}>
             <EnhancedComparisonSlider
-              beforeImage="/results/tudor-before.webp"
-              afterImage="/results/tudor-desert.webp"
+              beforeImage="/results/pool-villa-before.webp"
+              afterImage="/results/pool-villa-desert.webp"
               title="AI-Powered Landscape Transformation"
               subtitle="Drag to reveal the architectural vision"
             />

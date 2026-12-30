@@ -11,7 +11,7 @@
 
 Upload one photo of a house and see it with a new garden a few seconds later. The house stays the same; the ground, lawn and planting change.
 
-Then ask how buying a home in Dubai works, and take away a one-page brief with your design, the costs and the answers.
+Renting in Dubai? Check whether your landlord's rent increase is within the official limit, and get a reply ready to send in English or Arabic.
 
 It runs on Cloudflare's free plan, so it costs nothing to host or use, and the AI credentials never reach the browser.
 
@@ -33,10 +33,11 @@ A recorded walkthrough of version 1 is available as a [demo video](https://githu
 - **Before and after slider**: compare the result with your photo.
 - **Try again and download**: ask for another version, or save the one you like.
 - **Style quiz**: five questions that suggest a garden style.
-- **Dubai buying guide**: answers come only from 17 facts checked on official pages, with links. If it has no source, it says so.
-- **Cost calculator**: works out the upfront fees with plain arithmetic, not AI.
-- **One-page brief**: your design, costs, next steps and answers, ready to print or save as PDF.
-- **Free limits built in**: 2 designs and 10 questions per visitor per day, with a daily cap for the whole site.
+- **Dubai rent check**: compares a rent increase with the limits in Decree No. 43 of 2013 and checks the 90 days' notice. It uses plain arithmetic, not AI.
+- **Paste the message**: AI reads the rents and dates from the landlord's message and fills in the form for you to check.
+- **Reply to send**: a polite answer in English or Arabic, built from fixed wording.
+- **Rent questions**: answers come only from 19 checked facts, with links. If it has no source, it says so.
+- **Free limits built in**: 2 designs and 10 questions or messages per visitor per day, with a daily cap for the whole site.
 
 ## Design
 
@@ -50,7 +51,7 @@ Built to feel like a high-end Italian architectural studio rather than a generic
 4. The Worker asks FLUX.2 klein 4B, an image model on Cloudflare Workers AI, for the redesign.
 5. The browser shows the result in the slider. The app doesn't store photos or results.
 
-More detail: [how it works](docs/how-it-works.md), [why this AI model](docs/ai-choices.md), [Dubai facts and sources](docs/dubai-facts.md), [test results](docs/test-results.md), [security check](docs/security.md), [build log](docs/build-log.md).
+More detail: [how it works](docs/how-it-works.md), [why this AI model](docs/ai-choices.md), [Dubai rent facts and sources](docs/dubai-facts.md), [test results](docs/test-results.md), [security check](docs/security.md), [build log](docs/build-log.md).
 
 ## Set up from scratch
 
@@ -92,7 +93,7 @@ The daily limits are in `cloudflare.config.ts`:
 
 - `IMAGES_PER_VISITOR` (2): designs per visitor per day.
 - `IMAGES_PER_DAY` (50): designs per day for everyone together.
-- `QUESTIONS_PER_VISITOR` (10) and `QUESTIONS_PER_DAY` (80): the same for buying questions.
+- `QUESTIONS_PER_VISITOR` (10) and `QUESTIONS_PER_DAY` (80): the same for rent questions and pasted messages together.
 
 Cloudflare's free plan gives 10,000 "neurons" (its AI usage unit) a day. Going by the price list, an image uses up to 126, the check before it under 10 and a question about 35, so a full day should stay near 9,600. We haven't measured real usage yet. If the allowance runs out, requests fail until it resets at 00:00 UTC. On the free plan nothing is charged.
 
@@ -102,6 +103,8 @@ Cloudflare's free plan gives 10,000 "neurons" (its AI usage unit) a day. Going b
 bun run test      # server tests
 bun run lint      # eslint
 bun run build     # type check and production build
+bun run test:visitor    # clicks through the running site at phone, tablet and laptop sizes
+bun run test:questions  # asks the real AI 20 rent questions
 ```
 
 Work on the `development` branch and open pull requests there. See [CONTRIBUTING.md](CONTRIBUTING.md) for the branch workflow and review gates.
@@ -113,13 +116,16 @@ Pull requests are welcome. Open an [issue](https://github.com/TechTronixx/Lawnsc
 ## Limits to know about
 
 - Results are AI concepts, not building plans. In our test, 2 of 10 photos came back with the house changed.
-- The buying guide is general information, not legal, tax or investment advice. Its facts were checked on 29 December 2026 and can go out of date.
-- A shrunken copy of the photo, your description and your questions are sent to Cloudflare Workers AI.
+- The rent check is general information, not legal advice. Its facts were checked on 30 December 2026 and can go out of date. The official Rental Index has the final word on the average rent.
+- The Arabic replies have not been checked by a native speaker yet.
+- A shrunken copy of the photo, your description, your questions and any message you paste are sent to Cloudflare Workers AI.
 - The software is provided "AS IS", without warranty of any kind.
 
 ## Photo credits
 
-Test photos from Unsplash: pool villa by @salvomedia, white porch house by @imacdonald3, Tudor house by @aviwerde, red brick house by @rstar50.
+Palm Jumeirah villas: ["Jumeirah Palm-Dubai4052"](https://commons.wikimedia.org/wiki/File:Jumeirah_Palm-Dubai4052.JPG) by Diego Delso, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The versions with a new garden were made with AI and are shared under the same licence.
+
+From Unsplash: pool villa by @salvomedia, backyard with pergola by @alef_visuals, red brick house by @rstar50.
 
 ## License
 

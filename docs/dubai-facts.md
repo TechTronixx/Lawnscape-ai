@@ -1,104 +1,116 @@
-# Dubai facts and sources
+# Dubai rent facts and sources
 
-The buying guide can only use these facts. All were read on the linked official page on 29 December 2026, except the garden rules, which come from one developer's community rules.
+The question box on the rent check can only use these 19 facts. The rent facts were checked against official Dubai sources on 30 December 2026. For the laws we read stored copies of the official pages and compared them with the Dubai Land Department's own guides, because the law portal didn't open in our browser that day. The garden rules come from one developer's community rules, read on 29 December 2026.
 
-The list lives in `worker/facts.ts`. Change it there first, then here.
+The list lives in `worker/facts.ts`. Change it there first, then here. This is general information, not legal advice.
 
-## Who can buy
+## How much rent can go up
 
-Foreigners can buy freehold property in Dubai in areas set aside for that purpose, whether or not they live in the UAE. They can also hold usufruct or leasehold rights for up to 99 years. There is no age limit. The Dubai Land Department (DLD) issues the title deed.
+When a contract is renewed, the limit depends on how far the rent is below the average for similar homes in the official index. Up to 10% below: no increase. 11% to 20% below: up to 5%. 21% to 30% below: up to 10%. 31% to 40% below: up to 15%. More than 40% below: up to 20%. So no increase at renewal can be more than 20%.
 
-Source: [UAE government portal](https://u.ae/en/information-and-services/moving-to-the-uae/expatriates-buying-a-property-in-the-uae)
+Source: [Decree No. 43 of 2013](https://dlp.dubai.gov.ae/Legislation%20Reference/2013/Decree%20No.%20%2843%29%20of%202013%20Determining%20Rent%20Increase%20for%20Real%20Property.html)
 
-## Fees for a ready property
+## Checking the official rental index
 
-The DLD lists a sale fee of 2% of the price for the buyer and 2% for the seller, 4% in total. Buyer and seller can agree who pays, so check your contract. It also lists AED 250 for the title deed, AED 250 for villas and apartments, AED 20 in small government fees, and a service partner fee of AED 4,000 plus VAT, or AED 2,000 plus VAT if the price is under AED 500,000.
+The Dubai Land Department (DLD) has a free Rental Index page. For a home, enter the contract end date, the property type, the DEWA premise number and the current yearly rent. It is also in the Dubai REST app.
 
-Source: [Dubai Land Department](https://dubailand.gov.ae/en/eservices/property-sale-registration/)
+Source: [Dubai Land Department](https://dubailand.gov.ae/en/eservices/rental-index-overview/rental-index/)
 
-## Transferring a ready property
+## What the Smart Rental Index covers
 
-The sale is registered at a Real Estate Registration Trustee centre. Bring an Emirates ID, or a valid passport if you don't live in the UAE. In freehold areas the seller's side needs an electronic no objection certificate (NOC) from the developer. The DLD gives 20 minutes as the service time at the centre.
+The index covers all residential areas of Dubai, including free zones, but not the Dubai International Financial Centre (DIFC). It rates each building on things like quality, services and location, and is updated once a year. A landlord can ask the DLD to update a building's rating.
 
-Source: [Dubai Land Department](https://dubailand.gov.ae/en/eservices/property-sale-registration/)
+Source: [DLD Smart Rental Index guide](https://dubailand.gov.ae/media/thwlcxn4/smart_rental_index_en.pdf)
 
-## Registering an off-plan purchase
+## The index and new contracts
 
-Off-plan means buying before the building is finished. The contract must be registered in the provisional register, known as Oqood, within 90 days of signing. The DLD lists 2% of the price for the buyer and 2% for the seller, plus AED 20 in small government fees. It also lists an AED 1,000 fee for developers that register through the Oqood portal.
+For a new contract the index is only a guide, so landlord and tenant can agree any rent. The DLD says it becomes mandatory when the two sides disagree.
 
-Source: [Dubai Land Department](https://dubailand.gov.ae/en/eservices/request-to-register-the-initial-sale/)
+Source: [Dubai Land Department FAQ](https://dubailand.gov.ae/en/frequently-asked-questions/)
 
-## Protection when buying off-plan
+## 90 days' notice of a change
 
-A developer selling off-plan must open an escrow account for the project at an approved bank. Buyers' payments go into it and can only be used to build and finance that project. An off-plan sale that isn't registered is null and void. Before signing, check that the project is registered with RERA, the escrow account details, how much is built and the expected completion date.
+Anyone who wants to change the contract at renewal, including the rent, must tell the other side at least 90 days before the contract ends. The two sides can agree on a different period, so check your contract.
 
-Source: [DLD investor rights guide](https://dubailand.gov.ae/media/wlzmuycr/know_your_rights.pdf)
+Source: [Law No. 33 of 2008](https://dlp.dubai.gov.ae/Legislation%20Reference/2009/Law%20No.%20%2833%29%20of%202008%20Amending%20Law%20No.%20%2826%29%20of%202007.html)
 
-## Building defects
+## How notice must be given
 
-The developer must repair structural defects for 10 years and minor defects for 1 year from the building's completion certificate.
+The law describes a notice as written, and sent through a Notary Public, by registered mail, by hand, or by another technological means the law accepts. It doesn't name WhatsApp or email.
 
-Source: [DLD investor rights guide](https://dubailand.gov.ae/media/wlzmuycr/know_your_rights.pdf)
+Source: [Law No. 33 of 2008](https://dlp.dubai.gov.ae/Legislation%20Reference/2009/Law%20No.%20%2833%29%20of%202008%20Amending%20Law%20No.%20%2826%29%20of%202007.html)
 
-## Missing off-plan payments
+## If you can't agree on the rent
 
-If an off-plan buyer stops paying, the DLD gives them 30 days' written notice. After that the developer may cancel and keep part of the unit's value: up to 40% if the project is at least 60% complete, or up to 25% if work has started but is under 60% complete. Anything paid above that is refunded. Above 80% complete, the developer has other options too, including asking for the unit to be auctioned. The buyer can still go to court or arbitration.
+Before the contract ends, both sides can agree new terms and a higher or lower rent. If they can't agree, the rental tribunal may set a fair rent.
 
-Source: [Dubai Law No. 19 of 2020](https://dlp.dubai.gov.ae/Legislation%20Reference/2020/Law%20No.%20%2819%29%20of%202020%20Amending%20Law%20No.%20%2813%29%20of%202008%20Regulating%20the%20Interim%20Real%20Property%20Register%20in%20the%20Emirate%20of%20Dubai.pdf)
+Source: [Law No. 33 of 2008](https://dlp.dubai.gov.ae/Legislation%20Reference/2009/Law%20No.%20%2833%29%20of%202008%20Amending%20Law%20No.%20%2826%29%20of%202007.html)
 
-## How much you can borrow
+## If the contract ends and nobody objects
 
-Central Bank limits for expatriates: up to 80% of the value for a first home of AED 5 million or less, up to 70% above AED 5 million, and up to 60% for a second home or investment property. Off-plan is capped at 50% for everyone. The longest mortgage is 25 years, and total debt payments can't pass 50% of income. These are maximums, so a bank can offer less. The rules don't give a separate limit for buyers living outside the UAE.
+If the tenant stays after the contract ends and the landlord doesn't object, it renews on the same terms, for the same length or 1 year, whichever is shorter.
 
-Source: [Central Bank of the UAE](https://rulebook.centralbank.ae/en/rulebook/article-3-important-ratios)
+Source: [Law No. 26 of 2007](https://dlp.dubai.gov.ae/Legislation%20Reference/2007/Law%20No.%20%2826%29%20of%202007%20Regarding%20regulation%20between%20the%20lessor%20and%20the%20lessee.pdf)
 
-## Registering a mortgage
+## Being asked to leave when the contract ends
 
-The DLD lists 0.25% of the mortgage amount to register a mortgage, AED 250 for the title deed, and a service partner fee of AED 4,000 plus VAT. For an off-plan (provisional) sale the service partner fee is AED 5,000 plus VAT.
+The landlord can ask a tenant to leave at the end of the contract only for set reasons: to demolish or rebuild, for major repairs that can't be done with people living there, to live there themselves or move in a close relative, or to sell. They must give 12 months' notice with the reason, through a Notary Public or by registered mail.
 
-Source: [Dubai Land Department](https://dubailand.gov.ae/en/eservices/request-for-mortgage-registration/)
+Source: [Law No. 33 of 2008](https://dlp.dubai.gov.ae/Legislation%20Reference/2009/Law%20No.%20%2833%29%20of%202008%20Amending%20Law%20No.%20%2826%29%20of%202007.html)
 
-## Golden visa through property
+## Being asked to leave during the contract
 
-The federal immigration authority (ICP) says you can apply if you own one or more UAE properties worth at least AED 2 million in total. It gives 10 years, and accepts off-plan units from approved developers and loans from approved local banks. A property below AED 2 million can be combined with others.
+A landlord can seek eviction before the contract ends for reasons such as unpaid rent, subletting without permission, illegal use or damage. For unpaid rent, the tenant first gets 30 days to pay after a notice.
 
-Source: [ICP golden residency guide](https://icp.gov.ae/en/services/uae-residency-system-guide/uae-golden-residency/)
+Source: [Law No. 33 of 2008](https://dlp.dubai.gov.ae/Legislation%20Reference/2009/Law%20No.%20%2833%29%20of%202008%20Amending%20Law%20No.%20%2826%29%20of%202007.html)
 
-## Official golden visa pages disagree
+## If the landlord wants to live there
 
-Dubai's immigration office (GDRFA) describes a 5 year permit and says the first AED 2 million must not be financed by a loan, while the federal authority (ICP) says 10 years and allows loans. Ask GDRFA Dubai which rule applies to you before you buy for the visa, above all if you need a mortgage.
+The landlord must show they have no suitable home of their own to use instead. After a tenant leaves for this reason, the landlord can't rent the home to someone else for at least 2 years. If they do, the tenant can ask the tribunal for compensation.
 
-Source: [GDRFA Dubai](https://alsaada.gdrfad.gov.ae/en/services/8ea80da4-f43e-11eb-0320-0050569629e8)
+Source: [Law No. 33 of 2008](https://dlp.dubai.gov.ae/Legislation%20Reference/2009/Law%20No.%20%2833%29%20of%202008%20Amending%20Law%20No.%20%2826%29%20of%202007.html)
 
-## 2 year investor visa
+## If the home is sold
 
-The DLD also handles a 2 year investor residence visa. A sole owner can apply whatever the property is worth. A joint owner's share must be worth at least AED 400,000. The DLD lists the fee as AED 10,212.50 for the investor.
+A sale doesn't end the contract. A tenant with a fixed-term contract can stay until it ends, under the new owner.
 
-Source: [Dubai Land Department](https://dubailand.gov.ae/en/eservices/request-for-investor-visa/)
+Source: [Law No. 26 of 2007](https://dlp.dubai.gov.ae/Legislation%20Reference/2007/Law%20No.%20%2826%29%20of%202007%20Regarding%20regulation%20between%20the%20lessor%20and%20the%20lessee.pdf)
 
-## Tax on rent and resale
+## Who pays for repairs
 
-A person's income from renting out or selling property isn't subject to UAE corporate tax, whatever the amount, as long as the activity doesn't run through a business licence or need one. Holiday-home letting that needs a licence can be taxed. This covers UAE tax only. Your home country may still tax you, so ask a tax adviser there.
+The landlord is responsible for maintenance and for fixing faults that affect living there, unless the contract says otherwise.
 
-Source: [Federal Tax Authority guide](https://tax.gov.ae/Datafolder/Files/Pdf/2024/Real-Estate-Investment-for-natural-persons-22-10-2024.pdf)
+Source: [Law No. 26 of 2007](https://dlp.dubai.gov.ae/Legislation%20Reference/2007/Law%20No.%20%2826%29%20of%202007%20Regarding%20regulation%20between%20the%20lessor%20and%20the%20lessee.pdf)
 
-## Short-term letting
+## Getting the deposit back
 
-You need a Dubai Holiday Homes permit before you list an apartment or villa for holiday stays.
+The landlord can take a deposit and must return it, or what is left of it, when the contract ends. The tenant hands the home back as they got it, except for normal wear and tear.
 
-Source: [Dubai Department of Economy and Tourism](https://www.dubaidet.gov.ae/en/our-services/for-consumers-and-students/apply-for-a-holiday-home-permit)
+Source: [Law No. 26 of 2007](https://dlp.dubai.gov.ae/Legislation%20Reference/2007/Law%20No.%20%2826%29%20of%202007%20Regarding%20regulation%20between%20the%20lessor%20and%20the%20lessee.pdf)
 
-## Service charges
+## If the landlord cuts water or power
 
-Owners in shared communities pay yearly service charges, which RERA reviews and approves. You can look up a project's approved charge in the DLD's Service Charge Index before you buy.
+A landlord can't cut services or disturb the tenant's use of the home. The tenant can report it at the local police station and claim for losses at the tribunal.
 
-Source: [DLD Service Charge Index](https://dubailand.gov.ae/en/eservices/service-charge-index-overview)
+Source: [Law No. 26 of 2007](https://dlp.dubai.gov.ae/Legislation%20Reference/2007/Law%20No.%20%2826%29%20of%202007%20Regarding%20regulation%20between%20the%20lessor%20and%20the%20lessee.pdf)
 
-## Checking an agent
+## Subletting
 
-Only deal with brokers registered with RERA. They hold a RERA broker card, and you can look them up on the DLD website or in the Dubai REST app.
+A tenant can't sublet or pass on the contract without the landlord's written consent, unless the contract allows it.
 
-Source: [Dubai Land Department](https://dubailand.gov.ae/en/frequently-asked-questions/)
+Source: [Law No. 26 of 2007](https://dlp.dubai.gov.ae/Legislation%20Reference/2007/Law%20No.%20%2826%29%20of%202007%20Regarding%20regulation%20between%20the%20lessor%20and%20the%20lessee.pdf)
+
+## Changing the garden or home as a tenant
+
+A tenant can't make changes or do major work without the landlord's permission and any official licences needed. That includes the garden, so ask in writing first.
+
+Source: [Law No. 26 of 2007](https://dlp.dubai.gov.ae/Legislation%20Reference/2007/Law%20No.%20%2826%29%20of%202007%20Regarding%20regulation%20between%20the%20lessor%20and%20the%20lessee.pdf)
+
+## Taking a rent dispute to the tribunal
+
+Cases go to the Rental Disputes Center, which also offers an amicable settlement first. For a renewal case the DLD lists 3.5% of the yearly rent, with a minimum of AED 500 and a maximum of AED 20,000, plus small extra fees. If you settle, half of the basic fee is refunded. You need the Ejari contract and Emirates ID, and documents must be in Arabic or officially translated.
+
+Source: [Dubai Land Department](https://dubailand.gov.ae/en/eservices/dispute-lawsuit-for-amicable-settlement)
 
 ## Permission to change the garden
 
@@ -106,11 +118,17 @@ Villa communities have their own rules. In Emaar's The Valley, for example, majo
 
 Source: [Emaar community rules, The Valley](https://www.ecm.ae/wp-content/uploads/2026/01/Emaar-Master-Community-Rules-Villas-The-Valley.pdf)
 
+## How the rent check uses the rules
+
+`src/lib/rent.ts` does the maths. No AI is involved in the result.
+
+- The limits come from Decree No. 43 of 2013.
+- The decree skips the gaps between its bands, such as 10.5% below average. The app shows both possible limits there instead of picking one.
+- The official Rental Index is the final word on the average rent. The app can't look it up, so it links to it and asks the visitor to type the number.
+- Notice is counted as 90 days before the contract ends, unless the contract sets another period.
+
 ## Left out on purpose
 
-The original demo had figures we couldn't confirm on an official page, so the guide doesn't use them:
-
-- rental yields, price growth and "best area" rankings
-- the usual agent commission
-- mortgage interest rates and limits for buyers living abroad
-- the claim that off-plan and mortgaged homes always qualify for a golden visa, because official pages disagree
+- The old rule that rent can't go up in the first two years. Law No. 33 of 2008 removed it.
+- Shops and offices, and homes in the DIFC, which has its own rules.
+- Who would win a case, and predictions about rents.

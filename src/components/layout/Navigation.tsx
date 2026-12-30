@@ -1,8 +1,8 @@
-import { useState, useMemo, useCallback } from "react";
+import { useState, useMemo, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Icon } from "@iconify/react";
 
-export type View = "home" | "generator" | "guide" | "demo";
+export type View = "home" | "generator" | "rent" | "demo";
 
 // Hoist link structure outside component to prevent recreation
 const createLinks = (handleNav: (target: string, view: View) => void) => [
@@ -17,9 +17,9 @@ const createLinks = (handleNav: (target: string, view: View) => void) => [
     action: () => handleNav("#services", "home"),
   },
   {
-    name: "Dubai Guide",
-    href: "#dubai-guide",
-    action: () => handleNav("#dubai-guide", "guide"),
+    name: "Rent Check",
+    href: "#rent-check",
+    action: () => handleNav("#rent-check", "rent"),
   },
   {
     name: "Widgets Demo",
@@ -39,29 +39,32 @@ export const Navigation = ({
   onNavigate: (view: View) => void;
 }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const scrolling = useRef<number | undefined>(undefined);
 
   // Helper to handle navigation
   const handleNav = useCallback((target: string, view: View) => {
     onNavigate(view);
     setIsOpen(false);
-    // If it's an anchor link with an ID, allow smooth scroll after view switch
-    if (target.startsWith("#") && target.length > 1) {
-      if (document.querySelector(target)) {
-        setTimeout(() => document.querySelector(target)?.scrollIntoView({ behavior: "smooth" }), 100);
-        return;
+    // The logo also takes you back up when you are already on the home page
+    if (target === "#" && document.querySelector("#hero")) window.scrollTo({ top: 0, behavior: "smooth" });
+    clearInterval(scrolling.current);
+    if (target === "#") return;
+    // Sections above the target can load late and push it down, and another page has to fade
+    // out first. So each time the page stands still in the wrong place, scroll there again.
+    const behavior = document.querySelector(target) ? "smooth" : "instant";
+    let last = NaN;
+    let settled = 0;
+    let tries = 0;
+    scrolling.current = window.setInterval(() => {
+      const element = document.querySelector(target);
+      const top = element?.getBoundingClientRect().top ?? NaN;
+      settled = Math.abs(top) < 80 ? settled + 1 : 0;
+      if (element && settled === 0 && (tries === 0 || top === last || Number.isNaN(last))) {
+        element.scrollIntoView({ behavior });
       }
-      // Coming from another page: it fades out first, then sections above the target load and
-      // push it down. Jump to it until it has stayed in place for half a second.
-      let steady = 0;
-      let tries = 0;
-      const timer = setInterval(() => {
-        const element = document.querySelector(target);
-        const top = element?.getBoundingClientRect().top ?? Infinity;
-        steady = Math.abs(top) < 80 ? steady + 1 : 0;
-        if (element && steady === 0) element.scrollIntoView({ behavior: "instant" });
-        if (steady === 10 || ++tries === 60) clearInterval(timer);
-      }, 50);
-    }
+      last = top;
+      if (settled === 5 || ++tries === 50) clearInterval(scrolling.current);
+    }, 100);
   }, [onNavigate]);
 
   const links = useMemo(() => createLinks(handleNav), [handleNav]);

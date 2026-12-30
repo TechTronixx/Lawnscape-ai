@@ -13,20 +13,20 @@ const NOT_COVERED = "NOT_COVERED";
 
 const NO_ANSWER: Answer = {
   answer:
-    "I don't have a checked source for that, so I won't guess. I can help with who can buy, fees, off-plan rules, mortgages, visas, tax and garden permissions.",
+    "I don't have a checked source for that, so I won't guess. I can help with rent increases, notice, moving out, deposits, repairs, rent disputes and garden permissions.",
   sources: [],
   status: "not-covered",
 };
 
-const SYSTEM = `You explain how buying a home in Dubai works, in plain English, to people buying from abroad.
+const SYSTEM = `You explain Dubai's rules for renting a home, in plain English, to tenants.
 
 Rules:
 - Use only the facts below. Never add anything from memory.
-- After each statement, add the id of the fact it came from in square brackets, like [tax].
+- After each statement, add the id of the fact it came from in square brackets, like [deposit].
 - If the facts don't answer the question, reply with only ${NOT_COVERED}.
-- Copy numbers exactly as written. Don't calculate; the cost table on the page does that.
-- Don't recommend what to buy, predict prices or say whether something is a good investment. Reply ${NOT_COVERED} to those.
-- For golden visa questions, use both golden visa facts and say that the official pages disagree.
+- Copy numbers exactly as written. Don't calculate; the rent check on the page does that.
+- Don't say who would win a case, predict rents or recommend an area. Reply ${NOT_COVERED} to those.
+- The facts are only about Dubai. Reply ${NOT_COVERED} for other places.
 - Answer in at most 90 words, without headings.
 
 Facts:
@@ -68,7 +68,7 @@ export function checkReply(reply: string, question: string): Answer {
   return { answer, sources, status: "covered" };
 }
 
-const FAILED = "The guide couldn't answer just now. Try again in a minute.";
+const FAILED = "This couldn't be answered just now. Try again in a minute.";
 
 const fail = (status: number, error: string) => Response.json({ error }, { status });
 
@@ -83,7 +83,7 @@ function readTurns(value: unknown): Turn[] {
     }));
 }
 
-/** POST /api/ask: answers a question about buying in Dubai from the checked facts. */
+/** POST /api/ask: answers a question about renting in Dubai from the checked facts. */
 export async function ask(request: Request, env: Env): Promise<Response> {
   const raw = await readBody(request, MAX_BODY_BYTES);
   if (!raw) return fail(413, "That question is too large.");

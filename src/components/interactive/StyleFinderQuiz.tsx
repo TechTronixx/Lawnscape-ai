@@ -28,9 +28,9 @@ const QUIZ_QUESTIONS: QuizQuestion[] = [
     id: "climate",
     question: "What's your local climate?",
     options: [
-      { label: "Hot & Dry", value: "desert", image: "/results/tudor-desert.webp" },
+      { label: "Hot & Dry", value: "desert", image: "/results/pergola-desert.webp" },
       { label: "Temperate", value: "temperate", image: "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=400&q=80" },
-      { label: "Tropical", value: "tropical", image: "/results/red-brick-tropical.webp" },
+      { label: "Tropical", value: "tropical", image: "/results/pergola-tropical.webp" },
       { label: "Cool & Moist", value: "cool", image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&q=80" },
     ],
   },
@@ -122,7 +122,7 @@ const STYLE_RESULTS: Record<string, StyleResult> = {
     characteristics: ["Water-efficient", "Native plants", "Bold forms", "Sustainable"],
     plants: ["Saguaro cactus", "Agave", "Ocotillo", "Desert marigold"],
     materials: ["Decomposed granite", "Boulder accents", "Corten steel", "Drought-tolerant ground cover"],
-    image: "/results/tudor-desert.webp",
+    image: "/results/pergola-desert.webp",
     prompt: "Desert modern landscape with native saguaro cactus, sculptural agave, decomposed granite pathways, boulder groupings, and corten steel accents",
   },
   tropical_paradise: {
@@ -132,7 +132,7 @@ const STYLE_RESULTS: Record<string, StyleResult> = {
     characteristics: ["Lush & layered", "Bold colors", "Exotic plants", "Resort feel"],
     plants: ["Palm trees", "Bird of paradise", "Hibiscus", "Monstera"],
     materials: ["Natural wood decking", "Water features", "Tiki lighting", "Stone accents"],
-    image: "/results/red-brick-tropical.webp",
+    image: "/results/pergola-tropical.webp",
     prompt: "Tropical paradise landscape with tall palm trees, bird of paradise flowers, lush monstera, natural wood deck, and cascading water feature",
   },
 };

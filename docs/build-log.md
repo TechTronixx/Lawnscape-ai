@@ -45,3 +45,9 @@ What was done, in order.
 36. Tapped the menu on simulated iPhone, Android, iPad and desktop screens: 21 of 21 page changes worked. Not tested on real phones yet. Security review of the change: read by hand, nothing found, because it takes no visitor input.
 37. The first pull request was merged on 30 December, before steps 34 to 36, so those went into a second one.
 38. Fixed scrolling on laptop screens. After a photo was added, the page got taller but smooth scrolling kept the old limit, so "Render Vision" could sit out of reach. Checked at 7 window sizes, from 1024 x 768 to 1920 x 950. Found while recording the demo video.
+39. Replaced the buying guide with a rent check, because a buying guide had little to do with the rest of the site. Afdhal chose this and asked to keep his friend's design and garden tool.
+40. Checked the rent rules on official Dubai sources and wrote 19 facts with links. Left out the old two-year rule, which a 2008 law removed.
+41. Built the rent check: plain arithmetic for the limit and notice date, fixed replies in English and Arabic, and AI only for reading a pasted message and answering questions.
+42. Made the home page wording and examples about Dubai homes. Credited the original designer in About.
+43. Wrote `bun run test:visitor`, which clicks through the site at phone, tablet, laptop and desktop sizes with a stand-in for the AI. Its first run found pages opening halfway down and menu links stopping short of their section. Fixed both, then every step passed.
+44. Read the new code with Cloudflare's security guidance. The notes are in `docs/security.md`. Pushed it to its own branch, `feature/dubai-rent-checker`, so the live site didn't change.

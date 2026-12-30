@@ -10,7 +10,7 @@ let env: Env;
 const reply = (content: string) => ({ choices: [{ message: { content } }] });
 
 beforeEach(() => {
-  run.mockReset().mockResolvedValue(reply("The buyer's fee is 2% of the price [ready-fees]."));
+  run.mockReset().mockResolvedValue(reply("You need 90 days' notice [notice-period]."));
   const map = new Map<string, number>();
   const store: CounterStore = { get: (k) => map.get(k), put: (k, v) => void map.set(k, v) };
   const quota = {
@@ -29,16 +29,16 @@ const send = (body: unknown) =>
 
 describe("checkReply", () => {
   it("returns the answer with its sources and no ids", () => {
-    const result = checkReply("You pay 2% [ready-fees]. **Rent** isn't taxed [tax, ready-fees].", "Fees?");
+    const result = checkReply("It must be 90 days [notice-period]. A **sale** doesn't end it [sale, notice-period].", "Notice?");
     expect(result.status).toBe("covered");
-    expect(result.answer).toBe("You pay 2%. Rent isn't taxed.");
-    expect(result.sources.map((s) => s.title)).toEqual(["Fees for a ready property", "Tax on rent and resale"]);
+    expect(result.answer).toBe("It must be 90 days. A sale doesn't end it.");
+    expect(result.sources.map((s) => s.title)).toEqual(["90 days' notice of a change", "If the home is sold"]);
   });
 
   it("shows our own notes when the AI invents a number", () => {
-    const result = checkReply("You need AED 3 million [golden-visa].", "Golden visa?");
+    const result = checkReply("You get 6 months' notice [eviction-expiry].", "Can I be evicted?");
     expect(result.status).toBe("exact");
-    expect(result.answer).toBe(FACTS.find((f) => f.id === "golden-visa")!.text);
+    expect(result.answer).toBe(FACTS.find((f) => f.id === "eviction-expiry")!.text);
   });
 
   it.each(["NOT_COVERED", "Buy in the Marina, it will go up.", "It is 4% [made-up-source]."])(

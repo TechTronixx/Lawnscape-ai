@@ -4,7 +4,6 @@ import { UploadZone } from "../components/ui/UploadZone";
 import { PromptInput } from "../components/ui/PromptInput";
 import { ComparisonSlider } from "../components/ui/ComparisonSlider";
 import { ArrowLeft, AlertCircle, Download, RefreshCw } from "lucide-react";
-import { DubaiGuide } from "../components/sections/DubaiGuide";
 import { redesignGarden } from "../lib/redesign";
 
 type Step = "upload" | "prompt" | "generating" | "result";
@@ -20,17 +19,16 @@ const LANDSCAPE_STYLES = [
 
 interface GeneratorProps {
   initialPrompt?: string;
+  onCheckRent: () => void;
 }
 
-export const Generator = ({ initialPrompt = "" }: GeneratorProps) => {
+export const Generator = ({ initialPrompt = "", onCheckRent }: GeneratorProps) => {
   const [step, setStep] = useState<Step>("upload");
   const [originalImage, setOriginalImage] = useState<string | null>(null);
   const [originalFile, setOriginalFile] = useState<File | null>(null);
   const [generatedImage, setGeneratedImage] = useState<string | null>(null);
   const [prompt, setPrompt] = useState(initialPrompt);
   const [error, setError] = useState<string | null>(null);
-  // The description behind the image on screen, which may differ from the text box
-  const [designedStyle, setDesignedStyle] = useState("");
   const [isGenerating, setIsGenerating] = useState(false);
   const abortControllerRef = useRef<AbortController | null>(null);
 
@@ -74,7 +72,6 @@ export const Generator = ({ initialPrompt = "" }: GeneratorProps) => {
 
     if (result.success) {
       setGeneratedImage(result.imageUrl);
-      setDesignedStyle(prompt.trim());
       setStep("result");
     } else {
       setError(result.error);
@@ -279,12 +276,18 @@ export const Generator = ({ initialPrompt = "" }: GeneratorProps) => {
               )}
 
               {step === "result" && (
-                <a
-                  href="#dubai-guide"
-                  className="inline-block bg-primary text-white px-6 py-3 rounded-full font-display hover:bg-[#3A4A38] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-                >
-                  Next: Ask About Buying
-                </a>
+                <div className="space-y-4 border-t border-black/5 pt-6">
+                  <p className="text-zinc-500 font-light leading-relaxed">
+                    Renting? Ask your landlord in writing before you change the garden.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={onCheckRent}
+                    className="bg-primary text-white px-6 py-3 rounded-full font-display hover:bg-[#3A4A38] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  >
+                    Check My Rent Increase
+                  </button>
+                </div>
               )}
 
               {/* Error Message */}
@@ -302,11 +305,6 @@ export const Generator = ({ initialPrompt = "" }: GeneratorProps) => {
         </div>
       </div>
 
-      {step === "result" && originalImage && generatedImage && (
-        <DubaiGuide
-          design={{ before: originalImage, after: generatedImage, style: designedStyle }}
-        />
-      )}
     </div>
   );
 };
