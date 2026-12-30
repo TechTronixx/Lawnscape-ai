@@ -9,75 +9,97 @@
 ![Stars](https://img.shields.io/github/stars/TechTronixx/Lawnscape-ai)
 ![Last commit](https://img.shields.io/github/last-commit/TechTronixx/Lawnscape-ai)
 
-Upload one photo of a house and see it with a new garden a few seconds later. The house stays the same; the ground, lawn and planting change.
+Two free tools for people living in Dubai:
 
-Renting in Dubai? Check whether your landlord's rent increase is within the official limit, and get a reply ready to send in English or Arabic.
+- **Rent check**: is my landlord's rent increase allowed, and what do I reply?
+- **Garden redesign**: what would my villa look like with a new garden?
 
-It runs on Cloudflare's free plan, so it costs nothing to host or use, and the AI credentials never reach the browser.
+**Try it: https://lawnscape-ai.afaaqir.workers.dev** (no sign-up)
+
+![Home page with the Check My Rent and Redesign My Garden buttons](docs/home.jpg)
+
+## Rent check
+
+![Rent check showing an increase that is too high and was announced too late](docs/rent-check.jpg)
+
+*The built-in example, not a real case.*
+
+1. Paste your landlord's message, or type the details yourself. AI reads the rents and dates from the message, and you check them.
+2. Look up your home in the Dubai Land Department's free [Rental Index](https://dubailand.gov.ae/en/eservices/rental-index-overview/rental-index/) and enter what it shows.
+3. See if the increase is within the limits in Decree No. 43 of 2013, and if you got the 90 days' notice.
+4. Copy a polite reply in English or Arabic.
+
+You can also ask questions about renting, such as deposits, repairs or moving out. Answers come only from [19 checked facts](docs/dubai-facts.md), with links. If there is no source, it says so.
+
+The result is plain arithmetic, not AI, and the replies use fixed wording. This is general information, not legal advice.
+
+## Garden redesign
 
 ![Original photo on the left, AI desert garden on the right](docs/before-after.jpg)
 
 *Unedited output. Left: photo by @salvomedia on Unsplash. Right: redesigned by the AI.*
 
-## Demo
+1. Upload one photo of the house.
+2. Pick a style or describe the garden you want. A short quiz on the Widgets Demo page can suggest one.
+3. Drag the slider to compare before and after, then download the result or try again.
 
-**Try it: https://lawnscape-ai.afaaqir.workers.dev**
+The AI changes the ground, lawn and planting, and aims to keep the house the same.
 
-A recorded walkthrough of version 1 is available as a [demo video](https://github.com/user-attachments/assets/2b416e44-cb42-4241-824c-b0002dcc42a8).
+## Pages
 
-![Page preview](https://github.com/TechTronixx/Lawnscape-ai/blob/main/lawnscape-ss.png?raw=true)
-
-## Features
-
-- **Garden redesign**: upload a photo, pick one of six styles or describe your own.
-- **Before and after slider**: compare the result with your photo.
-- **Try again and download**: ask for another version, or save the one you like.
-- **Style quiz**: five questions that suggest a garden style.
-- **Dubai rent check**: compares a rent increase with the limits in Decree No. 43 of 2013 and checks the 90 days' notice. It uses plain arithmetic, not AI.
-- **Paste the message**: AI reads the rents and dates from the landlord's message and fills in the form for you to check.
-- **Reply to send**: a polite answer in English or Arabic, built from fixed wording.
-- **Rent questions**: answers come only from 19 checked facts, with links. If it has no source, it says so.
-- **Free limits built in**: 2 designs and 10 questions or messages per visitor per day, with a daily cap for the whole site.
+| Page | What is there |
+| --- | --- |
+| Home | Both tools, Dubai's rent limits, real test results and six garden styles |
+| Rent Check | The form, the result, the reply and the question box |
+| Get Started | The garden redesign tool |
+| Widgets Demo | Style cards, the before and after slider and the style quiz |
 
 ## Design
 
-Built to feel like a high-end Italian architectural studio rather than a generic SaaS tool. Space Grotesk for headings, Satoshi for UI, olive green (`#4A5D23`) accents on warm cream (`#F4F4F0`), with glassmorphism and smooth scrolling via Lenis.
+The site should feel like a high-end Italian architecture studio, not a generic SaaS tool: Space Grotesk headings, olive green (`#4A5D23`) on warm cream (`#F4F4F0`), glass effects and smooth scrolling.
 
 ## How it works
 
-1. The browser shrinks your photo to 510 pixels on its longest side. The original never leaves your device.
-2. A small Cloudflare Worker checks the photo and the free limits.
-3. A chat model checks that the photo shows a house or garden and that the text describes a garden. Anything else is refused.
-4. The Worker asks FLUX.2 klein 4B, an image model on Cloudflare Workers AI, for the redesign.
-5. The browser shows the result in the slider. The app doesn't store photos or results.
+The site is built with React, TypeScript, Vite and Tailwind CSS. A small Cloudflare Worker does the parts that need AI, so no key ever reaches the browser. It all fits Cloudflare's free plan.
 
-More detail: [how it works](docs/how-it-works.md), [why this AI model](docs/ai-choices.md), [Dubai rent facts and sources](docs/dubai-facts.md), [test results](docs/test-results.md), [security check](docs/security.md), [build log](docs/build-log.md).
+| Job | Done by |
+| --- | --- |
+| Rent limit, notice date and reply | Plain code in the browser, no AI |
+| Reading a landlord's message, answering questions, checking photos | Gemma 4 26B |
+| Making the garden image | FLUX.2 klein 4B |
 
-## Set up from scratch
+Your photo is shrunk in the browser first, so the original never leaves your device. The app doesn't store photos, messages or results.
 
-You need [Bun](https://bun.sh), or Node 22 or newer, and a free [Cloudflare account](https://dash.cloudflare.com/sign-up).
+More detail:
 
-1. Get the code:
+- [How it works](docs/how-it-works.md)
+- [Why these AI models](docs/ai-choices.md)
+- [Rent facts and sources](docs/dubai-facts.md)
+- [Test results](docs/test-results.md)
+- [Security check](docs/security.md)
+- [Build log](docs/build-log.md)
 
-   ```bash
-   git clone https://github.com/TechTronixx/Lawnscape-ai.git
-   cd Lawnscape-ai
-   bun install
-   ```
+## Run it on your computer
 
-2. Sign in to Cloudflare. This opens your browser, and there is no key to copy:
+You need [Bun](https://bun.sh) and a free [Cloudflare account](https://dash.cloudflare.com/sign-up).
 
-   ```bash
-   bunx cf auth login
-   ```
+```bash
+git clone -b development https://github.com/TechTronixx/Lawnscape-ai.git
+cd Lawnscape-ai
+bun install
+bunx cf auth login   # opens your browser, there is no key to copy
+bun run dev
+```
 
-3. Start the app and open http://localhost:5173:
+Then open http://localhost:5173. AI requests made on your computer use your real Cloudflare allowance.
 
-   ```bash
-   bun run dev
-   ```
-
-Redesigns made on your computer use your real Cloudflare AI allowance.
+| Command | What it does |
+| --- | --- |
+| `bun run test` | Runs the unit tests |
+| `bun run lint` | Checks the code style |
+| `bun run build` | Checks types and builds the site |
+| `bun run test:visitor` | Clicks through the site at phone, tablet and desktop sizes. Run `bun run build` and `bun run preview` first |
+| `bun run test:questions` | Asks the real AI 21 rent questions. Needs `bun run dev` and a higher question limit |
 
 ## Put it online
 
@@ -85,43 +107,36 @@ Redesigns made on your computer use your real Cloudflare AI allowance.
 bun run deploy
 ```
 
-This builds the site and publishes it to your Cloudflare account. The app needs the Worker, so it won't generate images on a host that only serves static files.
+This publishes the site to your own Cloudflare account. The AI parts need the Worker, so they won't work on a host that only serves static files. The rent result and the reply don't need it.
 
-## Settings
+## Free limits
 
-The daily limits are in `cloudflare.config.ts`:
+They reset at 00:00 UTC, and you can change them in `cloudflare.config.ts`.
 
-- `IMAGES_PER_VISITOR` (2): designs per visitor per day.
-- `IMAGES_PER_DAY` (50): designs per day for everyone together.
-- `QUESTIONS_PER_VISITOR` (10) and `QUESTIONS_PER_DAY` (80): the same for rent questions and pasted messages together.
+| | Per visitor a day | Whole site a day |
+| --- | --- | --- |
+| Garden designs | 2 | 50 |
+| Rent questions and pasted messages | 10 | 80 |
 
-Cloudflare's free plan gives 10,000 "neurons" (its AI usage unit) a day. Going by the price list, an image uses up to 126, the check before it under 10 and a question about 35, so a full day should stay near 9,600. We haven't measured real usage yet. If the allowance runs out, requests fail until it resets at 00:00 UTC. On the free plan nothing is charged.
+Going by Cloudflare's price list, a full day stays just under the free allowance. If it runs out, the AI stops until the reset and nothing is charged.
 
-## Development
+## Good to know
 
-```bash
-bun run test      # server tests
-bun run lint      # eslint
-bun run build     # type check and production build
-bun run test:visitor    # clicks through the running site at phone, tablet and laptop sizes
-bun run test:questions  # asks the real AI 21 rent questions
-```
-
-Work on the `development` branch and open pull requests there. See [CONTRIBUTING.md](CONTRIBUTING.md) for the branch workflow and review gates.
+- Garden images are AI concepts, not building plans. In our test, 2 of 10 photos came back with the house changed.
+- The rent facts were checked on 30 December 2026 and can go out of date. The official Rental Index has the final word.
+- A native speaker hasn't checked the Arabic replies yet.
+- The shrunken photo, your garden description, your questions and any message you paste are sent to Cloudflare Workers AI. Remove names and phone numbers from messages first.
 
 ## Contributing
 
-Pull requests are welcome. Open an [issue](https://github.com/TechTronixx/Lawnscape-ai/issues) first to discuss major changes, and read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting.
+Work on the `development` branch and open pull requests there. [CONTRIBUTING.md](CONTRIBUTING.md) has the steps. For a big change, open an [issue](https://github.com/TechTronixx/Lawnscape-ai/issues) first.
 
-## Limits to know about
+## Credits
 
-- Results are AI concepts, not building plans. In our test, 2 of 10 photos came back with the house changed.
-- The rent check is general information, not legal advice. Its facts were checked on 30 December 2026 and can go out of date. The official Rental Index has the final word on the average rent.
-- The Arabic replies have not been checked by a native speaker yet.
-- A shrunken copy of the photo, your description, your questions and any message you paste are sent to Cloudflare Workers AI.
-- The software is provided "AS IS", without warranty of any kind.
+- [TechTronixx](https://github.com/TechTronixx) created Lawnscape AI: the idea, the design and the first version. Here is a [video of version 1](https://github.com/user-attachments/assets/2b416e44-cb42-4241-824c-b0002dcc42a8).
+- [Afdhal (qarnov)](https://github.com/qarnov) added the Dubai rent check and moved the AI to Cloudflare.
 
-## Photo credits
+### Photos
 
 Palm Jumeirah villas: ["Jumeirah Palm-Dubai4052"](https://commons.wikimedia.org/wiki/File:Jumeirah_Palm-Dubai4052.JPG) by Diego Delso, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The versions with a new garden were made with AI and are shared under the same licence.
 

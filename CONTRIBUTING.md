@@ -30,6 +30,7 @@ Requires [Bun](https://bun.sh) (or Node 22+) and a free [Cloudflare](https://das
 - Run the linter: `bun run lint`
 - Run the tests: `bun run test`
 - Confirm a production build succeeds: `bun run build`
+- If you changed a page or a link, click through the site: `bun run preview`, then `bun run test:visitor`
 - Never commit API tokens or other secrets, and never put one in a variable that starts with `VITE_`, because those are visible to every visitor.
 - Do not commit build output (`.cloudflare/`) or `node_modules/`.
 - Keep pull requests focused. One logical change per PR is easier to review.
