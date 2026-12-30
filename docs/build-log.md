@@ -54,3 +54,5 @@ What was done, in order.
 45. Turned on **Builds for Preview branches** in Cloudflare (**Settings > Builds > Previews Base**), so a branch can be tried on the real AI before it goes live.
 46. Found that test copies share the live site's daily counter. Used a separate counter on a throwaway branch for the test, so real visitors keep their free uses. The first try still used up part of that day's free questions.
 47. Ran 21 questions and 8 landlord messages on the real AI: 29 of 29 passed after one fix (questions about a broken AC were refused at first).
+48. Published the Dubai version on 30 December. It was merged into the original repo's `development` branch with the second pull request.
+49. Rewrote the README to match the new site, with screenshots from the live site.
