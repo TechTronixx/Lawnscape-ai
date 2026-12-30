@@ -21,6 +21,14 @@
 | People could send any photo or text to the image AI | A chat model checks both first, and only a clear yes goes through |
 | 62 known warnings in the build tools, none in the code visitors receive | Updated the packages. 5 remain, all in the code checker used by developers |
 
+## Rent check, 30 December 2026
+
+The new code was read by hand with the same guidance before it was pushed.
+
+- A pasted message can contain instructions for the AI. The AI has no tools, and only numbers written in the message and real dates within 2 years get through, so the worst case is a wrong number in a form the visitor can see and correct.
+- Pasted messages are limited to 1,500 characters, share the daily limit with questions, and are never stored or logged.
+- The rent result and the reply are made in the browser and shown as plain text.
+
 ## What still applies
 
 - Anyone with many internet connections can use up the free designs for the day. On Cloudflare's free plan the AI then stops until the next day, and there is no bill.

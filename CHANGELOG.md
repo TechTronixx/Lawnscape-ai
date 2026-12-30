@@ -8,8 +8,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
-- A Dubai buying guide that answers from 17 checked facts and links to the official source.
-- An upfront cost calculator and a one-page brief to print or save as PDF.
+- A Dubai rent check: the legal limit for an increase, the 90 days' notice, and a reply to send in English or Arabic.
+- AI reads the rents and dates from a pasted landlord message. The result itself uses plain arithmetic.
+- A question box that answers from 19 checked rent facts and links to the source.
+- `bun run test:visitor`, which clicks through every page at phone, tablet and laptop sizes.
 - A Cloudflare Worker that makes the images, with free daily limits per visitor and for the whole site.
 - Real before and after examples from the photo test.
 - "Try again" on the result page. Style cards and the quiz now fill in the description.
@@ -17,6 +19,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- The home page is now about Dubai homes, with Dubai examples. The design and the garden tool stay the same.
 - Images come from FLUX.2 klein 4B on Cloudflare Workers AI instead of Krea.ai.
 - Hosting needs Cloudflare, because the app now has a server part.
 
@@ -25,6 +28,9 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The Krea token was visible to every visitor. The app no longer needs a token.
 - The before photo no longer shifts while the slider moves, and the Before and After labels match their sides.
 - Choosing a style card now carries that style into the generator.
+- Page buttons now work on phones and tablets, and About, Features and Contact work from every page.
+- Pages open at the top, and menu links land on the right section even while photos are still loading.
+- The page now scrolls all the way to "Render Vision" on laptop screens.
 
 ### Security
 

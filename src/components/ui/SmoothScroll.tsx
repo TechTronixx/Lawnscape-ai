@@ -11,6 +11,8 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       gestureOrientation: "vertical",
       smoothWheel: true,
       touchMultiplier: 2,
+      // Read the page height live. Otherwise a form that grows can't be scrolled to its end.
+      naiveDimensions: true,
     });
 
     function raf(time: number) {

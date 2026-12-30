@@ -37,37 +37,46 @@ const WidgetsDemo = lazy(() =>
 // Hoisted static data (rendering-hoist-jsx)
 // Real output from the photo test, unedited. See docs/test-results.md.
 const TEST_RESULTS = [
-  { title: "Tudor House", style: "Desert", slug: "tudor", after: "desert" },
-  { title: "Red Brick House", style: "Tropical", slug: "red-brick", after: "tropical" },
-  { title: "White Porch House", style: "Desert", slug: "white-porch", after: "desert" },
+  { title: "Palm Jumeirah Villas", style: "Desert", slug: "dubai-villas", after: "desert" },
+  { title: "Modern Pool Villa", style: "Tropical", slug: "pool-villa", after: "tropical" },
+  { title: "Garden with Pergola", style: "Desert", slug: "pergola", after: "desert" },
 ] as const;
 
 const VALUE_PROPS = [
   {
-    title: "Clarity for Clients",
-    description: "Replace 2D confusion with immersive reality.",
+    title: "Know Your Limit",
+    description: "Check a rent increase against Dubai's official rules.",
   },
   {
-    title: "Streamlined Approvals",
-    description: "Reduce revision cycles by getting alignment instantly.",
+    title: "Reply with Confidence",
+    description: "Copy a polite message to your landlord, in English or Arabic.",
   },
   {
-    title: "Winning Confidence",
-    description:
-      "Present with the authority of a dedicated visualization team.",
+    title: "Picture the Garden",
+    description: "See your villa with new planting before you spend anything.",
   },
 ] as const;
 
 const FEATURES = [
-  "Keeps your house, changes the garden",
-  "Six garden styles, or describe your own",
-  "Before and after comparison",
-  "Dubai buying guide with official sources",
+  "Checks the increase and the 90 days' notice",
+  "Writes your reply in English or Arabic",
+  "Answers rent questions from official sources",
+  "Redesigns your garden from one photo",
   "Free to use, no sign-up",
+] as const;
+
+// Decree No. 43 of 2013, the same limits as src/lib/rent.ts
+const RENT_LIMITS = [
+  ["Up to 10%", "0%"],
+  ["11% to 20%", "5%"],
+  ["21% to 30%", "10%"],
+  ["31% to 40%", "15%"],
+  ["More than 40%", "20%"],
 ] as const;
 
 const PROGRESS_SECTIONS = [
   { id: "hero", label: "Home" },
+  { id: "rent", label: "Rent Check" },
   { id: "works", label: "Test Results" },
   { id: "value-props", label: "Why Choose Us" },
   { id: "comparison", label: "Compare" },
@@ -85,8 +94,8 @@ const STATS = [
   { value: 8, suffix: "s", label: "Longest Wait per Image", tooltip: "Rounded up from 7.5 seconds" },
 ] as const;
 
-const DubaiGuide = lazy(() =>
-  import("./components/sections/DubaiGuide").then((m) => ({ default: m.DubaiGuide }))
+const RentCheck = lazy(() =>
+  import("./components/sections/RentCheck").then((m) => ({ default: m.RentCheck }))
 );
 
 // Loading fallback component
@@ -107,7 +116,7 @@ function App() {
     ) {
       return "demo";
     }
-    return hash === "#dubai-guide" ? "guide" : "home";
+    return hash === "#rent-check" ? "rent" : "home";
   });
 
   // Carries the chosen style card into the generator
@@ -121,7 +130,6 @@ function App() {
   const startWithStyle = (style: { name: string; description: string }) => {
     setStartingPrompt(`${style.name} style. ${style.description}`);
     setView("generator");
-    window.scrollTo(0, 0);
   };
 
   // Parallax effect for hero headline
@@ -135,7 +143,7 @@ function App() {
         <Navigation onNavigate={navigate} />
 
         <main className="flex-1 flex flex-col min-h-screen pt-0">
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo(0, 0)}>
             {view === "home" && (
               <div className="relative flex flex-col w-full">
                 <ProgressDots sections={[...PROGRESS_SECTIONS]} />
@@ -172,7 +180,7 @@ function App() {
                           <TextReveal>The New Standard for</TextReveal>
                           <span className="block text-primary opacity-90">
                             <TextReveal delay={0.1}>
-                              Landscape Visualization.
+                              Dubai Homes.
                             </TextReveal>
                           </span>
                         </span>
@@ -180,22 +188,77 @@ function App() {
 
                       <div className="flex flex-col md:flex-row gap-8 items-start md:items-center relative z-30">
                         <MagneticButton
-                          onClick={() => setView("generator")}
+                          onClick={() => navigate("rent")}
                           variant="primary"
                           microcopy="No signup required"
                         >
-                          <span className="text-lg font-medium tracking-wide">Start Creating</span>
+                          <span className="text-lg font-medium tracking-wide">Check My Rent</span>
                           <span>→</span>
                         </MagneticButton>
+                        <MagneticButton
+                          onClick={() => navigate("generator")}
+                          variant="secondary"
+                          microcopy="Two free designs a day"
+                          className="px-8 py-4 md:px-10 md:py-5"
+                        >
+                          <span className="text-lg font-medium tracking-wide">Redesign My Garden</span>
+                        </MagneticButton>
                         <p className="text-zinc-600 font-body text-sm max-w-xs leading-relaxed border-l border-zinc-300 pl-4">
-                          The intelligent visualization tool for the modern
-                          architectural studio.
+                          Find out if your rent increase is allowed, and see your
+                          villa with a new garden.
                         </p>
                       </div>
                     </motion.div>
                   </div>
 
                   <ScrollInvitation />
+                </div>
+
+                {/* Rent check */}
+                <div id="rent" className="w-full bg-[#F4F4F0] px-6 py-24">
+                  <div className="max-w-[1800px] mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+                    <div className="space-y-8">
+                      <h2 className="text-4xl md:text-5xl font-display font-medium text-primary text-pretty tracking-tight">
+                        “My Landlord Wants 20% More. Is That Allowed?”
+                      </h2>
+                      <p className="text-zinc-600 leading-relaxed max-w-xl">
+                        Dubai limits how much rent can go up when you renew, and
+                        your landlord has to tell you 90 days before. Enter your
+                        rent and dates to see where you stand.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => navigate("rent")}
+                        className="bg-primary text-white px-8 py-4 rounded-full font-display hover:bg-[#3A4A38] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                      >
+                        Check a rent increase
+                      </button>
+                    </div>
+                    <div className="bg-white rounded-3xl border border-black/5 shadow-sm overflow-hidden">
+                      <p className="px-6 md:px-8 py-4 text-xs font-mono uppercase tracking-widest text-muted-foreground">
+                        Dubai's limits at renewal
+                      </p>
+                      <table className="w-full text-left text-zinc-700">
+                        <thead className="text-xs text-zinc-500">
+                          <tr>
+                            <th className="font-normal px-6 md:px-8 pb-3">Your rent is below average by</th>
+                            <th className="font-normal px-6 md:px-8 pb-3 text-right">Most it can rise</th>
+                          </tr>
+                        </thead>
+                        <tbody className="font-display">
+                          {RENT_LIMITS.map(([below, limit]) => (
+                            <tr key={below} className="border-t border-black/5">
+                              <td className="px-6 md:px-8 py-3">{below}</td>
+                              <td className="px-6 md:px-8 py-3 text-right text-primary font-medium">{limit}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                      <p className="px-6 md:px-8 py-4 border-t border-black/5 text-xs text-zinc-500">
+                        Source: Decree No. 43 of 2013
+                      </p>
+                    </div>
+                  </div>
                 </div>
 
                 {/* Test Results */}
@@ -206,7 +269,7 @@ function App() {
                         Real Test Results
                       </h2>
                       <p className="text-zinc-600 font-light">
-                        Straight from the AI, with no retouching.
+                        Garden designs straight from the AI, with no retouching.
                       </p>
                     </div>
 
@@ -252,6 +315,18 @@ function App() {
                         </motion.div>
                       ))}
                     </motion.div>
+                    <p className="mt-8 text-xs text-zinc-500">
+                      Palm Jumeirah photo by Diego Delso,{" "}
+                      <a
+                        href="https://creativecommons.org/licenses/by-sa/3.0/"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="underline underline-offset-2"
+                      >
+                        CC BY-SA 3.0
+                      </a>
+                      , garden changed by AI. Other photos by @salvomedia and @alef_visuals on Unsplash.
+                    </p>
                   </div>
                 </div>
 
@@ -259,7 +334,7 @@ function App() {
                 <div id="value-props" className="w-full bg-[#EAEAE5] px-6 py-32">
                   <div className="max-w-[1800px] mx-auto">
                     <h2 className="text-4xl md:text-5xl font-display font-medium text-center mb-24 text-primary text-pretty tracking-tight">
-                      Elevate Your Proposals with Clear Visualization.
+                      Two Free Tools for Life in Dubai.
                     </h2>
                     <div className="grid md:grid-cols-3 gap-12 text-center">
                       {VALUE_PROPS.map((benefit, i) => (
@@ -286,8 +361,8 @@ function App() {
                     <div className="aspect-video">
                       <Suspense fallback={<LoadingSpinner />}>
                         <ComparisonSlider
-                          beforeImage="/results/pool-villa-before.webp"
-                          afterImage="/results/pool-villa-desert.webp"
+                          beforeImage="/results/dubai-villas-before.webp"
+                          afterImage="/results/dubai-villas-desert.webp"
                         />
                       </Suspense>
                     </div>
@@ -360,8 +435,20 @@ function App() {
                     <p className="text-zinc-600 font-light leading-relaxed max-w-2xl mx-auto">
                       Lawnscape started as a tool for picturing a garden before
                       anyone digs. You upload one photo, pick a style, and see
-                      the same house with new ground, planting and paths. The
-                      results are concepts to talk about, not building plans.
+                      the same house with new ground, planting and paths. Now it
+                      also helps people in Dubai check a rent increase before
+                      they say yes.
+                    </p>
+                    <p className="text-sm text-zinc-600">
+                      Designed and started by{" "}
+                      <a href="https://github.com/TechTronixx" target="_blank" rel="noreferrer" className="text-primary underline underline-offset-2">
+                        TechTronixx
+                      </a>
+                      . Rent check and AI by{" "}
+                      <a href="https://github.com/qarnov" target="_blank" rel="noreferrer" className="text-primary underline underline-offset-2">
+                        qarnov
+                      </a>
+                      .
                     </p>
                   </div>
                 </div>
@@ -374,7 +461,7 @@ function App() {
                           Features
                         </span>
                         <h2 className="text-4xl md:text-5xl font-display font-medium text-zinc-900 text-pretty tracking-tight">
-                          One Photo In, a New Garden Out.
+                          Your Rent Checked. Your Garden Redesigned.
                         </h2>
                         <ul className="space-y-6">
                           {FEATURES.map((feature) => (
@@ -390,8 +477,8 @@ function App() {
                       </div>
                       <div className="aspect-square bg-zinc-100 rounded-2xl overflow-hidden relative group">
                         <img
-                          src="/results/red-brick-desert.webp"
-                          alt="Red brick house redesigned with a desert garden"
+                          src="/results/pergola-tropical.webp"
+                          alt="Garden with a pergola, redesigned with tropical plants"
                           width={600}
                           height={600}
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter grayscale group-hover:grayscale-0 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
@@ -428,10 +515,10 @@ function App() {
                 {/* Final CTA */}
                 <div className="w-full bg-[#EAEAE5] py-32 px-6 text-center">
                   <h2 className="text-5xl md:text-7xl font-display font-medium mb-12 text-primary opacity-90 text-pretty tracking-tight">
-                    Upload Your First Project Photo for Free Today.
+                    Upload a Photo of Your Villa for Free Today.
                   </h2>
                   <MagneticButton
-                    onClick={() => setView("generator")}
+                    onClick={() => navigate("generator")}
                     variant="secondary"
                     microcopy="Two free designs a day"
                   >
@@ -449,20 +536,20 @@ function App() {
                 className="flex-1 w-full"
               >
                 <Suspense fallback={<LoadingSpinner />}>
-                  <Generator initialPrompt={startingPrompt} />
+                  <Generator initialPrompt={startingPrompt} onCheckRent={() => navigate("rent")} />
                 </Suspense>
               </motion.div>
             )}
-            {view === "guide" && (
+            {view === "rent" && (
               <motion.div
-                key="guide"
+                key="rent"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 className="flex-1 w-full pt-16 px-6 pb-12"
               >
                 <Suspense fallback={<LoadingSpinner />}>
-                  <DubaiGuide />
+                  <RentCheck />
                 </Suspense>
               </motion.div>
             )}

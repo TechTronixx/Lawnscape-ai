@@ -2,6 +2,7 @@ import { DurableObject } from "cloudflare:workers";
 import type { Env } from "./env";
 import { ask } from "./ask";
 import { cleanupTime, release, reserve, sqlStore, type CounterStore, type Kind } from "./quota";
+import { readMessage } from "./message";
 import { redesign } from "./redesign";
 import { isCrossSite } from "./request";
 
@@ -38,6 +39,7 @@ export class DailyQuota extends DurableObject<Env> {
 const ROUTES: Record<string, (request: Request, env: Env) => Promise<Response>> = {
   "/api/redesign": redesign,
   "/api/ask": ask,
+  "/api/message": readMessage,
 };
 
 export default {
