@@ -46,10 +46,21 @@ export const Navigation = ({
     setIsOpen(false);
     // If it's an anchor link with an ID, allow smooth scroll after view switch
     if (target.startsWith("#") && target.length > 1) {
-      setTimeout(() => {
+      if (document.querySelector(target)) {
+        setTimeout(() => document.querySelector(target)?.scrollIntoView({ behavior: "smooth" }), 100);
+        return;
+      }
+      // Coming from another page: it fades out first, then sections above the target load and
+      // push it down. Jump to it until it has stayed in place for half a second.
+      let steady = 0;
+      let tries = 0;
+      const timer = setInterval(() => {
         const element = document.querySelector(target);
-        element?.scrollIntoView({ behavior: "smooth" });
-      }, 100);
+        const top = element?.getBoundingClientRect().top ?? Infinity;
+        steady = Math.abs(top) < 80 ? steady + 1 : 0;
+        if (element && steady === 0) element.scrollIntoView({ behavior: "instant" });
+        if (steady === 10 || ++tries === 60) clearInterval(timer);
+      }, 50);
     }
   }, [onNavigate]);
 

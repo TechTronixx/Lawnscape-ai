@@ -77,7 +77,6 @@ export function ProgressDots({ sections, className }: ProgressDotsProps) {
                 ? "bg-primary scale-125"
                 : "bg-zinc-400 group-hover:bg-primary/60"
             )}
-            layoutId="progress-dot"
           />
         </button>
       ))}

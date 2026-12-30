@@ -25,6 +25,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The Krea token was visible to every visitor. The app no longer needs a token.
 - The before photo no longer shifts while the slider moves, and the Before and After labels match their sides.
 - Choosing a style card now carries that style into the generator.
+- Page buttons now work on phones and tablets, and About, Features and Contact work from every page.
 
 ### Security
 

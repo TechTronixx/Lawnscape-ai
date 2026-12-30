@@ -31,7 +31,7 @@ What was done, in order.
 22. Built the question box. It only answers from the 17 facts and rejects made-up sources and numbers.
 23. Built the cost calculator and the one-page brief. 28 tests pass.
 24. Lowered the daily image limit from 60 to 50 to leave room for questions.
-25. Tried the full flow in a browser on desktop and phone sizes, with a stand-in for the AI. The brief prints on one page.
+25. Tried the flow in a browser on desktop size, then shrank the window to phone size, with a stand-in for the AI. The phone menu itself was not tapped, which missed the bug in step 34. The brief prints on one page.
 26. Wrote the 20-question test for the real AI. It was run in step 30.
 27. Linked the GitHub copy to Cloudflare: **Workers & Pages > Create > Connect GitHub**, gave access to this repo only, build command `bun run build`, deploy command `bunx cf deploy --prebuilt`, then set the production branch to `feature/dubai-villa-advisor`.
 28. Raised the per-visitor limits for a short time to run the real AI tests.
@@ -40,3 +40,6 @@ What was done, in order.
 31. Put the visitor limits back to 2 designs and 10 questions a day.
 32. Checked the app with the guidance in Cloudflare's security-audit skill, fixed 5 weak spots and updated the build tools. Details are in `docs/security.md`.
 33. Added a check so only house photos and garden descriptions reach the image AI. Raised the limit for a short time, tried 12 cases on the live app (all handled correctly), then put it back to 2.
+34. Fixed page buttons that did nothing on screens under 1024 px. The hidden progress dots had a `layoutId` animation that never finished, so the home page never closed. Afdhal found it with Test Companion. The bug was there before this project.
+35. Fixed About, Features and Contact, which went to the wrong place when tapped from another page.
+36. Tapped the menu on simulated iPhone, Android, iPad and desktop screens: 21 of 21 page changes worked. Not tested on real phones yet. Security review of the change: read by hand, nothing found, because it takes no visitor input.
