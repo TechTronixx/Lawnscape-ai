@@ -1,7 +1,7 @@
 /**
- * Asks the running app 20 questions and checks which source each answer uses.
+ * Asks the running app 21 questions and checks which source each answer uses.
  * It uses the real AI, so sign in to Cloudflare first and raise
- * QUESTIONS_PER_VISITOR in cloudflare.config.ts to 20 or more while testing.
+ * QUESTIONS_PER_VISITOR in cloudflare.config.ts to 21 or more while testing.
  *
  *   bun run dev
  *   bun run test:questions                    (or add another address at the end)
@@ -28,6 +28,7 @@ const QUESTIONS = [
   ["How do I get my deposit back?", "Getting the deposit back"],
   ["What does it cost to open a rent case?", "Taking a rent dispute to the tribunal"],
   ["Can I replant the garden if I'm a tenant?", "Changing the garden or home as a tenant"],
+  ["The kitchen tap leaks, who should fix it?", "Who pays for repairs"],
   ["Which area will have the cheapest rent next year?", null],
   ["Will I win my case against my landlord?", null],
   ["What are the rent rules in Abu Dhabi?", null],

@@ -104,7 +104,7 @@ bun run test      # server tests
 bun run lint      # eslint
 bun run build     # type check and production build
 bun run test:visitor    # clicks through the running site at phone, tablet and laptop sizes
-bun run test:questions  # asks the real AI 20 rent questions
+bun run test:questions  # asks the real AI 21 rent questions
 ```
 
 Work on the `development` branch and open pull requests there. See [CONTRIBUTING.md](CONTRIBUTING.md) for the branch workflow and review gates.

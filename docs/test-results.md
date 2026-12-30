@@ -37,13 +37,24 @@ Each image took 1.6 to 3.7 seconds, including upload. Daily quota use wasn't mea
 
 ## Buying guide: 20 questions (older version)
 
-The buying guide was replaced by the rent check on 30 December. The new version has not been run on the real AI yet.
+The buying guide was replaced by the rent check on 30 December. These are its old results.
 
 29 December 2026, on the live app with the real AI. **20 of 20 passed**: 16 answers used the right source, and 4 questions it shouldn't answer were refused (best area, when to buy, today's interest rate, a poem). All 20 answers were also read against the facts, and no wrong statements were found.
 
 For one question the server blocked the AI's wording because it contained a number that wasn't in the facts, and showed our own notes instead. Answers took 0.4 to 4.6 seconds.
 
 This was one run, and the AI's wording changes each time.
+
+## Rent check: 21 questions and 8 messages
+
+30 December 2026, on a private test copy with the real AI. **29 of 29 passed** in the final run.
+
+- 17 answers used the right source, and 4 questions it shouldn't answer were refused (cheapest area, who wins a case, Abu Dhabi, a poem). All answers were read against the facts, and no wrong statements were found.
+- 8 landlord messages were read correctly, in English and Arabic, with yearly and monthly rents, amounts like "95k", a message with no details, and one that tried to give the AI new instructions.
+- An earlier run refused "Who pays when the AC breaks?". One line in the instructions fixed that, and all 29 were run again.
+- Most answers took 0.5 to 5 seconds. The slowest took 14 seconds.
+
+To repeat the questions, use `bun run test:questions`.
 
 ## Photo and text check
 

@@ -51,3 +51,6 @@ What was done, in order.
 42. Made the home page wording and examples about Dubai homes. Credited the original designer in About.
 43. Wrote `bun run test:visitor`, which clicks through the site at phone, tablet, laptop and desktop sizes with a stand-in for the AI. Its first run found pages opening halfway down and menu links stopping short of their section. Fixed both, then every step passed.
 44. Read the new code with Cloudflare's security guidance. The notes are in `docs/security.md`. Pushed it to its own branch, `feature/dubai-rent-checker`, so the live site didn't change.
+45. Turned on **Builds for Preview branches** in Cloudflare (**Settings > Builds > Previews Base**), so a branch can be tried on the real AI before it goes live.
+46. Found that test copies share the live site's daily counter. Used a separate counter on a throwaway branch for the test, so real visitors keep their free uses. The first try still used up part of that day's free questions.
+47. Ran 21 questions and 8 landlord messages on the real AI: 29 of 29 passed after one fix (questions about a broken AC were refused at first).
