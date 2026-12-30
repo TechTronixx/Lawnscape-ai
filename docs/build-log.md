@@ -43,3 +43,5 @@ What was done, in order.
 34. Fixed page buttons that did nothing on screens under 1024 px. The hidden progress dots had a `layoutId` animation that never finished, so the home page never closed. Afdhal found it with Test Companion. The bug was there before this project.
 35. Fixed About, Features and Contact, which went to the wrong place when tapped from another page.
 36. Tapped the menu on simulated iPhone, Android, iPad and desktop screens: 21 of 21 page changes worked. Not tested on real phones yet. Security review of the change: read by hand, nothing found, because it takes no visitor input.
+37. The first pull request was merged on 30 December, before steps 34 to 36, so those went into a second one.
+38. Fixed scrolling on laptop screens. After a photo was added, the page got taller but smooth scrolling kept the old limit, so "Render Vision" could sit out of reach. Checked at 7 window sizes, from 1024 x 768 to 1920 x 950. Found while recording the demo video.

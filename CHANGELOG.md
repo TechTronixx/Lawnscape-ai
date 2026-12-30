@@ -26,6 +26,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The before photo no longer shifts while the slider moves, and the Before and After labels match their sides.
 - Choosing a style card now carries that style into the generator.
 - Page buttons now work on phones and tablets, and About, Features and Contact work from every page.
+- The page now scrolls all the way to "Render Vision" on laptop screens.
 
 ### Security
 
